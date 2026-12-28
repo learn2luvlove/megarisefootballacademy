@@ -158,110 +158,141 @@ function initRegistrationForm() {
   });
 }
 
+// Escape HTML for safe rendering in printable slip
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Populate the official paper replica registration slip
 function populatePrintableSlip(data) {
   const slipContainer = document.getElementById('printableRegistrationSlip');
   if (!slipContainer) return;
 
+  const isDefaultLogo = !data.photoUrl || data.photoUrl === 'assets/images/logo.png';
+  const safeName = escapeHtml(data.fullName);
+  const safeDob = escapeHtml(data.dob);
+  const safeSex = escapeHtml(data.sex);
+  const safeNationality = escapeHtml(data.nationality);
+  const safeHeight = escapeHtml(data.height || 'N/A');
+  const safePosition = escapeHtml(data.playingPosition);
+  const safeSpecial = escapeHtml(data.specialFeatures || 'None specified');
+  const safeAddress = escapeHtml(data.homeAddress);
+  const safeFather = escapeHtml(data.fatherName);
+  const safeMother = escapeHtml(data.motherName);
+  const safePhone = escapeHtml(data.guardianPhone || 'N/A');
+  const safeRegId = escapeHtml(data.regId);
+  const safeDate = escapeHtml(data.submittedAt);
+
   slipContainer.innerHTML = `
-    <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 25px; border: 2px solid #09172e; background: #fff; color: #111;">
+    <div style="font-family: Arial, sans-serif; max-width: 780px; margin: 0 auto; padding: 20px 24px; border: 2px solid #09172e; background: #ffffff; color: #111111; box-sizing: border-box;">
       <!-- Header -->
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #d4af37; padding-bottom: 15px;">
-        <div style="display: flex; align-items: center; gap: 15px;">
-          <img src="assets/images/logo.png" alt="Megarise Crest" style="width: 85px; height: 85px; object-fit: contain;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #d4af37; padding-bottom: 12px; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <img src="assets/images/logo.png" alt="Megarise Crest" style="width: 78px; height: 78px; object-fit: contain;">
           <div>
-            <h1 style="font-size: 24px; font-weight: 800; color: #09172e; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">MEGARISE FOOTBALL ACADEMY</h1>
-            <p style="margin: 3px 0 0 0; font-size: 13px; color: #475569; font-weight: 600;">The Command Police Barracks, Along Constitution Road, Kaduna</p>
-            <p style="margin: 2px 0 0 0; font-size: 12px; color: #b45309; font-weight: 700;">Affiliated with Kaduna FA • Phone: +234 803 618 4788</p>
-            <p style="margin: 2px 0 0 0; font-size: 12px; color: #2563eb;">www.MegariseFootballAcademy.com</p>
+            <h1 style="font-size: 21px; font-weight: 800; color: #09172e; margin: 0; text-transform: uppercase; letter-spacing: 0.4px;">MEGARISE FOOTBALL ACADEMY</h1>
+            <p style="margin: 3px 0 0 0; font-size: 12px; color: #475569; font-weight: 600;">The Command Police Barracks, Along Constitution Road, Kaduna</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #b45309; font-weight: 700;">Affiliated with Kaduna FA • Phone: +234 803 618 4788</p>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #2563eb;">www.MegariseFootballAcademy.com</p>
           </div>
         </div>
-        <div style="width: 110px; height: 130px; border: 2px dashed #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #f8fafc;">
-          ${data.photoUrl ? `<img src="${data.photoUrl}" style="width: 100%; height: 100%; object-fit: cover;">` : `<span style="font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase;">AFFIX PASSPORT<br>PHOTO</span>`}
+        <div style="width: 102px; height: 120px; border: 2px dashed #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #f8fafc; flex-shrink: 0;">
+          ${isDefaultLogo
+            ? `<div style="padding: 8px; text-align: center;"><img src="assets/images/logo.png" style="width: 58px; height: 58px; object-fit: contain; opacity: 0.45; display: block; margin: 0 auto 4px auto;"><span style="font-size: 9px; color: #64748b; font-weight: bold; text-transform: uppercase;">AFFIX PASSPORT<br>PHOTO</span></div>`
+            : `<img src="${data.photoUrl}" style="width: 100%; height: 100%; object-fit: cover;">`}
         </div>
       </div>
 
-      <div style="text-align: center; margin: 15px 0 10px 0;">
-        <h2 style="font-size: 18px; font-weight: 800; text-decoration: underline; margin: 0; text-transform: uppercase; letter-spacing: 1px;">PLAYER REGISTRATION FORM</h2>
-        <p style="font-style: italic; font-size: 12px; color: #64748b; margin: 4px 0 0 0;">Please complete all sections clearly.</p>
-        <p style="font-size: 12px; font-weight: bold; color: #09172e; margin-top: 4px;">Application Ref: <span style="color: #b45309;">${data.regId}</span> | Date: ${data.submittedAt}</p>
+      <div style="text-align: center; margin: 12px 0 8px 0;">
+        <h2 style="font-size: 16px; font-weight: 800; text-decoration: underline; margin: 0; text-transform: uppercase; letter-spacing: 1px;">PLAYER REGISTRATION FORM</h2>
+        <p style="font-style: italic; font-size: 11px; color: #64748b; margin: 3px 0 0 0;">Please complete all sections clearly.</p>
+        <p style="font-size: 12px; font-weight: bold; color: #09172e; margin: 4px 0 0 0;">Application Ref: <span style="color: #b45309;">${safeRegId}</span> | Date: ${safeDate}</p>
       </div>
 
       <!-- Form Details Table -->
-      <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 15px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px;">
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold; width: 22%;">Full Name:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${data.fullName}</strong></td>
+          <td style="padding: 7px 4px; font-weight: bold; width: 24%;">Full Name:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${safeName}</strong></td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Date of Birth:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569; width: 35%;">${data.dob}</td>
-          <td style="padding: 8px 4px; font-weight: bold; width: 12%;">Sex:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.sex}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Date of Birth:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569; width: 34%;">${safeDob}</td>
+          <td style="padding: 7px 4px; font-weight: bold; width: 12%;">Sex:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;">${safeSex}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Nationality:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.nationality}</td>
-          <td style="padding: 8px 4px; font-weight: bold;">Height:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.height || 'N/A'}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Nationality:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;">${safeNationality}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Height:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;">${safeHeight}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Playing Position:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${data.playingPosition}</strong></td>
+          <td style="padding: 7px 4px; font-weight: bold;">Playing Position:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${safePosition}</strong></td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Special Features:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.specialFeatures || 'None specified'}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Special Features:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3">${safeSpecial}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Home Address:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.homeAddress}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Home Address:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3">${safeAddress}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Father’s Name:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.fatherName}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Father’s Name:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3">${safeFather}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 4px; font-weight: bold;">Mother’s Name:</td>
-          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.motherName}</td>
+          <td style="padding: 7px 4px; font-weight: bold;">Mother’s Name:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3">${safeMother}</td>
+        </tr>
+        <tr>
+          <td style="padding: 7px 4px; font-weight: bold;">Guardian Phone:</td>
+          <td style="padding: 7px 4px; border-bottom: 1px solid #475569;" colspan="3">${safePhone}</td>
         </tr>
       </table>
 
       <!-- Declaration -->
-      <div style="margin-top: 25px; border-top: 1px solid #94a3b8; padding-top: 15px;">
-        <h3 style="font-size: 13px; font-weight: 800; margin: 0 0 5px 0; text-transform: uppercase;">DECLARATION</h3>
-        <p style="font-size: 12px; line-height: 1.5; margin: 0;">
+      <div style="margin-top: 20px; border-top: 1px solid #94a3b8; padding-top: 12px;">
+        <h3 style="font-size: 12px; font-weight: 800; margin: 0 0 4px 0; text-transform: uppercase;">DECLARATION</h3>
+        <p style="font-size: 11.5px; line-height: 1.45; margin: 0;">
           I/We solemnly and sincerely affirm that the information provided here is true and that I/we will adhere to the Academy's rules and regulations.
         </p>
-        <p style="font-size: 12px; margin: 12px 0 15px 0;">Signed this <u>&nbsp; ${new Date().getDate()} &nbsp;</u> day of <u>&nbsp; ${new Date().toLocaleString('default', { month: 'long', year: 'numeric' })} &nbsp;</u></p>
+        <p style="font-size: 11.5px; margin: 10px 0 12px 0;">Signed this <u>&nbsp; ${new Date().getDate()} &nbsp;</u> day of <u>&nbsp; ${new Date().toLocaleString('default', { month: 'long', year: 'numeric' })} &nbsp;</u></p>
         
-        <div style="display: flex; justify-content: space-between; margin-top: 25px; font-size: 13px;">
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px;">
           <div style="width: 45%;">
-            <div style="border-bottom: 1px solid #111; height: 25px;"></div>
+            <div style="border-bottom: 1px solid #111; height: 22px;"></div>
             <p style="margin: 4px 0 0 0; font-weight: bold;">Father’s / Guardian’s Signature</p>
           </div>
           <div style="width: 45%;">
-            <div style="border-bottom: 1px solid #111; height: 25px; font-style: italic; padding-left: 5px;">${data.fullName}</div>
+            <div style="border-bottom: 1px solid #111; height: 22px; font-style: italic; padding-left: 5px;">${safeName}</div>
             <p style="margin: 4px 0 0 0; font-weight: bold;">Player’s Signature</p>
           </div>
         </div>
       </div>
 
       <!-- Official Use Section -->
-      <div style="margin-top: 30px; border-top: 2px dashed #64748b; padding-top: 15px;">
-        <div style="text-align: center; margin-bottom: 10px;">
-          <span style="font-weight: 800; font-size: 13px; background: #e2e8f0; padding: 3px 12px; text-transform: uppercase;">OFFICIAL USE</span>
+      <div style="margin-top: 22px; border-top: 2px dashed #64748b; padding-top: 12px;">
+        <div style="text-align: center; margin-bottom: 8px;">
+          <span style="font-weight: 800; font-size: 12px; background: #e2e8f0; padding: 3px 12px; text-transform: uppercase;">OFFICIAL USE</span>
         </div>
-        <p style="font-size: 13px; margin: 6px 0 3px 0; font-weight: bold;">Coach Comment:</p>
-        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
-        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+        <p style="font-size: 12px; margin: 6px 0 2px 0; font-weight: bold;">Coach Comment:</p>
+        <div style="border-bottom: 1px solid #94a3b8; height: 20px;"></div>
+        <div style="border-bottom: 1px solid #94a3b8; height: 20px;"></div>
 
-        <p style="font-size: 13px; margin: 15px 0 3px 0; font-weight: bold;">Chairman’s Comment:</p>
-        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
-        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+        <p style="font-size: 12px; margin: 12px 0 2px 0; font-weight: bold;">Chairman’s Comment:</p>
+        <div style="border-bottom: 1px solid #94a3b8; height: 20px;"></div>
+        <div style="border-bottom: 1px solid #94a3b8; height: 20px;"></div>
       </div>
 
-      <div style="text-align: center; margin-top: 25px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+      <div style="text-align: center; margin-top: 18px; font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
         MEGARISE FOOTBALL ACADEMY • KADUNA, NIGERIA
       </div>
     </div>
@@ -329,7 +360,7 @@ const dummyPlayers = [
     stats: { pace: 89, shooting: 91, dribbling: 84, passing: 76, physical: 82 },
     bio: "Prolific finisher with deadly instinct in the penalty box and explosive burst of pace. Top scorer in recent Kaduna grassroots invitational matches.",
     specialFeatures: "High sprint speed, accurate aerial heading, aggressive pressing",
-    image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 2,
@@ -345,7 +376,7 @@ const dummyPlayers = [
     stats: { pace: 82, shooting: 85, dribbling: 92, passing: 90, physical: 74 },
     bio: "Visionary playmaker with sublime vision and ball control. Dictates the tempo of the midfield with pinpoint through balls and set-piece specialty.",
     specialFeatures: "Left-footed playmaker, free-kick specialist, high tactical IQ",
-    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 3,
@@ -361,7 +392,7 @@ const dummyPlayers = [
     stats: { pace: 70, shooting: 45, dribbling: 60, passing: 81, physical: 88, reflexes: 93 },
     bio: "Commanding shot-stopper with outstanding reach, rapid reflexes, and fearless aerial presence in 1v1 duels. Organizes the defensive line with great vocal authority.",
     specialFeatures: "Penalty stopper, athletic diving reflexes, excellent distribution",
-    image: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 4,
@@ -377,7 +408,7 @@ const dummyPlayers = [
     stats: { pace: 80, shooting: 72, dribbling: 79, passing: 86, physical: 84 },
     bio: "Tireless engine in the center of the pitch. Breaks up opposition attacks cleanly with precise tackles and initiates quick transitions to wingers.",
     specialFeatures: "Box-to-box stamina, clean ball recovery, disciplined tactical discipline",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 5,
@@ -393,7 +424,7 @@ const dummyPlayers = [
     stats: { pace: 93, shooting: 82, dribbling: 88, passing: 78, physical: 70 },
     bio: "Electric pace down the flanks. Excellent dribbling capability in tight spaces with cut-inside finishing ability that troubles opposing fullbacks.",
     specialFeatures: "Explosive acceleration, close dribbling, crossing precision",
-    image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 6,
@@ -409,7 +440,7 @@ const dummyPlayers = [
     stats: { pace: 78, shooting: 58, dribbling: 66, passing: 82, physical: 88 },
     bio: "Rock-solid defensive leader. Exceptional timing in slide tackles and commanding in aerial challenges. Natural leadership on and off the pitch.",
     specialFeatures: "Aerial dominance, captain's leadership, defensive reading of the game",
-    image: "https://images.unsplash.com/photo-1543351611-58f69d7c1781?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 7,
@@ -425,7 +456,7 @@ const dummyPlayers = [
     stats: { pace: 84, shooting: 62, dribbling: 76, passing: 78, physical: 72 },
     bio: "Energetic young wingback who covers the entire right corridor. Delivers accurate crosses while showing impressive recovery pace and work rate.",
     specialFeatures: "Speed endurance, crisp crossing, recovery tackling",
-    image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   },
   {
     id: 8,
@@ -441,7 +472,7 @@ const dummyPlayers = [
     stats: { pace: 87, shooting: 79, dribbling: 85, passing: 75, physical: 69 },
     bio: "Exciting, skillful young winger with sharp footwork, close dribbling, and fearless attacking instincts in Kaduna youth friendlies.",
     specialFeatures: "Quick feet, confident 1v1 take-ons, smart off-the-ball runs",
-    image: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80"
+    image: "assets/images/logo.png"
   }
 ];
 
@@ -476,7 +507,7 @@ function initPlayerRoster() {
       <div class="group bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col">
         <!-- Player Header & Badge -->
         <div class="relative h-64 bg-slate-950 overflow-hidden">
-          <img src="${player.image}" alt="${player.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" onerror="this.onerror=null; this.src='assets/images/logo.png'; this.className='w-full h-full object-contain p-8 opacity-40';">
+          <img src="${player.image}" alt="${player.name}" class="${player.image === 'assets/images/logo.png' ? 'w-full h-full object-contain p-8 opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500' : 'w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100'}" onerror="this.onerror=null; this.src='assets/images/logo.png'; this.className='w-full h-full object-contain p-8 opacity-40';">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/40"></div>
           
           <div class="absolute top-3 left-3 bg-blue-950/90 border border-amber-400/40 text-amber-300 font-bold px-3 py-1 rounded-full text-xs shadow-md">
@@ -587,7 +618,7 @@ window.openPlayerModal = function(playerId) {
       <div class="grid grid-cols-1 md:grid-cols-2">
         <!-- Photo Side -->
         <div class="relative h-64 md:h-auto min-h-[300px] bg-slate-950">
-          <img src="${player.image}" alt="${player.name}" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='assets/images/logo.png';">
+          <img src="${player.image}" alt="${player.name}" class="${player.image === 'assets/images/logo.png' ? 'w-full h-full object-contain p-10 opacity-45' : 'w-full h-full object-cover object-top'}" onerror="this.onerror=null; this.src='assets/images/logo.png'; this.className='w-full h-full object-contain p-10 opacity-45';">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
           <div class="absolute bottom-4 left-4 right-4">
             <span class="inline-block bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-1">
