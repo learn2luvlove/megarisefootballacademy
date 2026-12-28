@@ -50,7 +50,7 @@ function initMobileMenu() {
 
 // Google Sheets + Auto Email Web App endpoint (see GOOGLE_SHEETS_SETUP.md)
 // Paste your deployed Google Apps Script Web App URL (ends in /exec) below:
-const REGISTRATION_SCRIPT_URL = '';
+const REGISTRATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwV02XacLJNi8C0qYCZWfrmWuRyaluMbasLNGyJpHrGqzD8MfvCe2uSr2NGSSpnUaJ/exec';
 
 // Global WhatsApp Direct Chat Helper
 function openWhatsAppInquiry(message = '') {
