@@ -26,7 +26,7 @@ This website provides a modern, mobile-first, and high-performance digital prese
    - Official Mission Statement and Vision.
    - The 5 Pillars of Excellence (Technicality, Discipline, Academics, Welfare, Professional Pathways).
    - Security and safety standards inside The Command Police Barracks.
-   - Management & Coaching Staff profiles (including CEO, Team Manager, IT Director, Legal Adviser placeholder, Chief Coach, and Assistant Coaches).
+   - Management & Coaching Staff profiles (including CEO, Team Manager, IT Director, Legal Adviser, Chief Coach, and Assistant Coaches).
 
 3. **`programs.html` (Squads & Training Timetable):**
    - Detailed curriculum for **U-13 Juniors**, **U-15 Cadets**, and **U-17 Elite**.
