@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Training Ground | Megarise Football Academy - Kaduna</title>
+  <meta name="description" content="Contact Megarise Football Academy in Kaduna, Nigeria. Call +2348036184788 or visit our training pitch inside The Command Police Barracks along Constitution Road, Kaduna.">
+  
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            megarise: {
+              navy: '#09172e',
+              dark: '#050e1d',
+              lightNavy: '#12284c',
+              card: '#0d1e38',
+              gold: '#d4af37',
+              goldLight: '#f3d068',
+              goldDark: '#a9831c',
+              green: '#10b981',
+              emerald: '#059669'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-megarise-dark text-slate-100 font-body antialiased flex flex-col min-h-screen selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-blue-950 via-megarise-navy to-blue-950 border-b border-amber-400/20 py-2 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/10 text-amber-300 border border-amber-400/30">
+          <i class="fa-solid fa-map-location-dot text-emerald-400"></i>
+          PITCH LOCATION
+        </span>
+        <span class="text-slate-300">The Command Police Barracks, Along Constitution Road, Kaduna</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="tel:+2348036184788" class="hover:text-amber-300 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-phone text-amber-400 text-[11px]"></i>
+          <span>+234 803 618 4788</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-megarise-navy/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/images/logo.png" alt="Megarise Crest" class="h-14 w-14 object-contain">
+        <div>
+          <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white block leading-tight">
+            MEGARISE
+          </span>
+          <span class="block text-[10px] sm:text-xs text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">
+            FOOTBALL ACADEMY
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <a href="index.html" class="hover:text-amber-300 transition-colors">Home</a>
+        <a href="about.html" class="hover:text-amber-300 transition-colors">About Us</a>
+        <a href="programs.html" class="hover:text-amber-300 transition-colors">Squads & Training</a>
+        <a href="players.html" class="hover:text-amber-300 transition-colors">Player Profiles</a>
+        <a href="register.html" class="hover:text-amber-300 transition-colors">Player Registration</a>
+        <a href="blog.html" class="hover:text-amber-300 transition-colors">Blog & News</a>
+        <a href="contact.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Contact & Ground</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="lg:hidden text-slate-200 hover:text-amber-400 p-2 text-xl">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden bg-megarise-navy border-b border-slate-800 px-6 py-5 space-y-4 text-base font-semibold">
+      <a href="index.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Home</a>
+      <a href="about.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">About Us</a>
+      <a href="programs.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Squads & Training</a>
+      <a href="players.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Profiles</a>
+      <a href="register.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Registration</a>
+      <a href="blog.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Blog & News</a>
+      <a href="contact.html" class="block text-amber-400 py-1 border-l-2 border-amber-400 pl-3">Contact & Venue</a>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="py-16 bg-gradient-to-b from-megarise-navy via-slate-900 to-megarise-dark border-b border-slate-800 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-widest bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+        Connect With Academy Management
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black font-heading text-white">
+        Contact & Training Ground
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+        Have questions about trials, age eligibility, or scouting? We are available via direct phone, WhatsApp, and on-site at The Command Police Barracks, Kaduna.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Cards & Info Section -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      
+      <!-- Phone Card -->
+      <div class="bg-slate-900/90 border border-slate-800 p-8 rounded-3xl text-center hover:border-amber-400/50 transition-all shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/10 text-amber-400 flex items-center justify-center text-2xl mb-4 border border-amber-400/30">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Direct Call Line</span>
+          <h3 class="text-xl font-black text-white font-heading mb-2">+234 803 618 4788</h3>
+          <p class="text-xs text-slate-400">Available Monday through Sunday for admissions, trials, and administrative inquiries.</p>
+        </div>
+        <div class="pt-6">
+          <a href="tel:+2348036184788" class="inline-block bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider py-2.5 px-6 rounded-xl transition-all">
+            Call Academy Now
+          </a>
+        </div>
+      </div>
+
+      <!-- WhatsApp Card -->
+      <div class="bg-slate-900/90 border border-emerald-500/40 p-8 rounded-3xl text-center hover:border-emerald-400 transition-all shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-4 border border-emerald-500/30">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-1">Instant WhatsApp Chat</span>
+          <h3 class="text-xl font-black text-white font-heading mb-2">+234 803 618 4788</h3>
+          <p class="text-xs text-slate-400">Instant responses, submission of player clip videos, and direct line with academy coordinators.</p>
+        </div>
+        <div class="pt-6">
+          <button onclick="openWhatsAppInquiry()" class="inline-block bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider py-2.5 px-6 rounded-xl transition-all">
+            Chat on WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Pitch Location Card -->
+      <div class="bg-slate-900/90 border border-slate-800 p-8 rounded-3xl text-center hover:border-amber-400/50 transition-all shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-4 border border-blue-500/30">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Training Facility</span>
+          <h3 class="text-lg font-black text-white font-heading mb-2">The Command Police Barracks</h3>
+          <p class="text-xs text-slate-400">Along Constitution Road, Kaduna State, Nigeria. Secure gated grounds.</p>
+        </div>
+        <div class="pt-6">
+          <span class="text-xs font-bold text-amber-300 block">Saturdays & Sundays: 2:30PM - 6PM</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contact Form & Directions Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- Interactive Contact Message Form -->
+      <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Send an Inquiry</span>
+          <h3 class="text-2xl font-black font-heading text-white mt-1">Get In Touch</h3>
+          <p class="text-xs text-slate-400 mt-1">Fill out this quick form and we will respond or connect via WhatsApp immediately.</p>
+        </div>
+
+        <form id="contactMessageForm" class="space-y-4">
+          <div>
+            <label for="contactName" class="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wider">Your Full Name <span class="text-red-400">*</span></label>
+            <input type="text" id="contactName" required placeholder="e.g. Coach / Parent Usman" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactPhone" class="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wider">Phone Number <span class="text-red-400">*</span></label>
+              <input type="tel" id="contactPhone" required placeholder="0803..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none">
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wider">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="optional@email.com" class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="contactSubject" class="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wider">Subject / Inquiry Type <span class="text-red-400">*</span></label>
+            <select id="contactSubject" required class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none">
+              <option value="Player Trials & Admission">Player Trials & Admission (U-13, U-15, U-17)</option>
+              <option value="Scout / Agent Inquiry">Scout / Agent Talent Inquiry</option>
+              <option value="Friendly Match Invitation">Friendly Match / Tournament Invitation</option>
+              <option value="Sponsorship / Partnership">Sponsorship & Community Partnership</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block text-xs font-bold text-slate-300 mb-1 uppercase tracking-wider">Your Message <span class="text-red-400">*</span></label>
+            <textarea id="contactMessage" required rows="4" placeholder="Tell us about the player (age, position) or how we can help you..." class="w-full bg-slate-950 border border-slate-800 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send Message & Connect</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Directions Guide & Ground Details -->
+      <div class="lg:col-span-6 space-y-6">
+        
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-900/60 border border-amber-400/30 flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-black font-heading text-white">How to Locate Us in Kaduna</h3>
+              <p class="text-xs text-slate-400">The Command Police Barracks, Constitution Road</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs text-slate-300 pt-2">
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+              <span class="font-bold text-amber-400 block mb-1">From Ahmadu Bello Way / Central Market:</span>
+              <span>Head south along Ahmadu Bello Way, turn towards Constitution Road leading towards the Police Barracks. Look out for the main entrance gate of The Command Police Barracks.</span>
+            </div>
+
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+              <span class="font-bold text-emerald-400 block mb-1">From Kaduna South / Barnawa:</span>
+              <span>Cross through Stadium roundabout onto Constitution Road. The Command Police Barracks is situated along the main corridor with visible signage.</span>
+            </div>
+
+            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+              <span class="font-bold text-blue-400 block mb-1">Gate Entry Instructions:</span>
+              <span>Upon arrival at the security gate, politely inform the duty personnel that you are visiting <strong>Megarise Football Academy</strong> for youth football training. Training takes place on the central football grounds.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulated Interactive Map Preview -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl overflow-hidden">
+          <div class="flex justify-between items-center mb-3 text-xs">
+            <span class="font-bold text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-map-pin text-red-500"></i> Constitution Road, Kaduna
+            </span>
+            <a href="https://maps.google.com/?q=Constitution+Road+Kaduna+Nigeria" target="_blank" class="text-amber-400 hover:text-amber-300 font-bold">
+              Open in Google Maps &rarr;
+            </a>
+          </div>
+
+          <div class="relative h-64 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center text-center p-6">
+            <div class="absolute inset-0 opacity-30 pitch-pattern"></div>
+            <div class="relative z-10 space-y-2">
+              <div class="w-12 h-12 rounded-full bg-amber-400 text-slate-950 font-black text-xl flex items-center justify-center mx-auto shadow-xl animate-bounce">
+                <i class="fa-solid fa-futbol"></i>
+              </div>
+              <h4 class="font-bold text-sm text-white font-heading">Megarise Football Academy Ground</h4>
+              <p class="text-xs text-slate-400 max-w-xs">Inside The Command Police Barracks, Along Constitution Road, Kaduna State</p>
+              <div class="pt-2">
+                <a href="https://maps.google.com/?q=Constitution+Road+Kaduna+Nigeria" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold py-1.5 px-4 rounded-lg inline-flex items-center gap-1.5 transition-colors">
+                  <i class="fa-solid fa-directions text-amber-400"></i>
+                  <span>Launch Google Navigation</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-megarise-dark border-t border-slate-800 text-slate-400 text-xs py-14 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="Megarise Crest" class="w-12 h-12 object-contain">
+          <div>
+            <span class="font-heading font-black text-lg text-white block leading-tight">MEGARISE</span>
+            <span class="block text-[10px] text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">FOOTBALL ACADEMY</span>
+          </div>
+        </div>
+        <p class="text-slate-400 leading-relaxed text-xs">
+          Established in 2026. Empowering Kaduna's grassroots football talents through technical discipline, academic balance, and professional pathways.
+        </p>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">
+          <i class="fa-solid fa-certificate text-amber-400"></i> Affiliated with Kaduna FA
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Navigation</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:text-amber-400 transition-colors">Home Page</a></li>
+          <li><a href="about.html" class="hover:text-amber-400 transition-colors">About Us</a></li>
+          <li><a href="programs.html" class="hover:text-amber-400 transition-colors">Squads (U-13, U-15, U-17)</a></li>
+          <li><a href="players.html" class="hover:text-amber-400 transition-colors">Player Profiles</a></li>
+          <li><a href="register.html" class="hover:text-amber-400 transition-colors">Player Registration Form</a></li>
+          <li><a href="blog.html" class="hover:text-amber-400 transition-colors">Blog & News Articles</a></li>
+          <li><a href="contact.html" class="text-amber-400 font-bold">Contact & Ground Map</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Training Pitch</h4>
+        <p class="text-slate-300 font-semibold leading-relaxed">
+          Inside The Command Police Barracks,<br>
+          Along Constitution Road,<br>
+          Kaduna, Kaduna State, Nigeria.
+        </p>
+        <div class="pt-2">
+          <span class="text-amber-400 font-bold block">Sessions:</span>
+          <span>Saturdays & Sundays</span><br>
+          <span class="text-white font-bold">2:30 PM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Direct Contacts</h4>
+        <div class="space-y-2">
+          <a href="tel:+2348036184788" class="flex items-center gap-2 hover:text-amber-400 transition-colors">
+            <i class="fa-solid fa-phone text-amber-400"></i>
+            <span class="font-bold text-white">+234 803 618 4788</span>
+          </a>
+          <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>WhatsApp Direct Line</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[11px]">
+      <div>
+        &copy; <span class="current-year">2026</span> <strong>Megarise Football Academy</strong>. All Rights Reserved.
+      </div>
+      <div>
+        Registered with Kaduna FA • Constitution Road, Kaduna
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 border-2 border-white/20 gold-glow">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

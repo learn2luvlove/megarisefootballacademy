@@ -1,0 +1,110 @@
+/* Megarise Football Academy - Custom Stylesheet */
+:root {
+  --primary-navy: #09172e;
+  --navy-dark: #050e1d;
+  --navy-light: #12284c;
+  --navy-card: #0d1e38;
+  --gold-primary: #d4af37;
+  --gold-light: #f3d068;
+  --gold-dark: #a9831c;
+  --accent-green: #10b981;
+  --accent-emerald: #059669;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --bg-light: #f8fafc;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #09172e;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f3d068;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Gold Gradient Text */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f7df8f 0%, #d4af37 50%, #aa841c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold Border Glow */
+.gold-glow {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
+/* Hero Overlay */
+.hero-gradient-overlay {
+  background: linear-gradient(180deg, rgba(9, 23, 46, 0.85) 0%, rgba(9, 23, 46, 0.6) 40%, rgba(5, 14, 29, 0.95) 100%);
+}
+
+/* Pitch Line Effect */
+.pitch-pattern {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Floating animation */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+/* Pulsing Badge */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Printable Official Registration Form Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableRegistrationSlip, #printableRegistrationSlip * {
+    visibility: visible;
+  }
+  #printableRegistrationSlip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,677 @@
+/**
+ * Megarise Football Academy - Main Interactive Script
+ * Constitution Road, Kaduna, Nigeria
+ * Phone: +2348036184788
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
+  initRegistrationForm();
+  initPlayerRoster();
+  initContactForm();
+  initCurrentYear();
+});
+
+// Update Copyright Year
+function initCurrentYear() {
+  const yearEls = document.querySelectorAll('.current-year');
+  const year = new Date().getFullYear();
+  yearEls.forEach(el => el.textContent = year);
+}
+
+// Mobile Menu Navigation Toggle
+function initMobileMenu() {
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  const menuIcon = document.getElementById('menuIcon');
+
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+      if (menuIcon) {
+        menuIcon.classList.toggle('fa-bars');
+        menuIcon.classList.toggle('fa-xmark');
+      }
+    });
+
+    // Close mobile menu on link click
+    const navLinks = mobileNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        if (menuIcon) {
+          menuIcon.classList.add('fa-bars');
+          menuIcon.classList.remove('fa-xmark');
+        }
+      });
+    });
+  }
+}
+
+// Global WhatsApp Direct Chat Helper
+function openWhatsAppInquiry(message = '') {
+  const phone = '2348036184788';
+  const defaultText = "Hello Megarise Football Academy, I am inquiring about player trials and admissions at The Command Police Barracks, Kaduna.";
+  const encoded = encodeURIComponent(message || defaultText);
+  window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+}
+
+// Player Registration System (Online & Official Paper Slip Generator)
+function initRegistrationForm() {
+  const form = document.getElementById('playerRegistrationForm');
+  const photoInput = document.getElementById('passportPhotoInput');
+  const photoPreview = document.getElementById('passportPhotoPreview');
+  const previewPlaceholder = document.getElementById('previewPlaceholder');
+  const dobInput = document.getElementById('dob');
+  const squadNotice = document.getElementById('squadRecommendationNotice');
+
+  if (!form) return;
+
+  // Handle Photo Preview
+  let currentPhotoDataUrl = '';
+  if (photoInput) {
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          currentPhotoDataUrl = evt.target.result;
+          if (photoPreview) {
+            photoPreview.src = currentPhotoDataUrl;
+            photoPreview.classList.remove('hidden');
+          }
+          if (previewPlaceholder) {
+            previewPlaceholder.classList.add('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  // Calculate age & recommend squad
+  if (dobInput && squadNotice) {
+    dobInput.addEventListener('change', () => {
+      const dob = new Date(dobInput.value);
+      if (isNaN(dob.getTime())) return;
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      let squad = 'Open Category';
+      if (age <= 13) squad = 'U-13 Juniors Squad';
+      else if (age <= 15) squad = 'U-15 Cadets Squad';
+      else if (age <= 17) squad = 'U-17 Elite Squad';
+      else squad = 'Open / Special Assessment';
+
+      squadNotice.innerHTML = `<span class="font-bold text-amber-400">Player Age: ${age} years</span> • Recommended: <span class="font-bold text-white bg-blue-900 px-2 py-0.5 rounded border border-amber-400/40">${squad}</span>`;
+      squadNotice.classList.remove('hidden');
+    });
+  }
+
+  // Handle Form Submission
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Check declaration checkbox
+    const declarationCheck = document.getElementById('declarationCheck');
+    if (declarationCheck && !declarationCheck.checked) {
+      alert("Please confirm the Solemn Declaration before submitting.");
+      return;
+    }
+
+    const regId = 'MFA-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+    const formData = {
+      regId,
+      fullName: document.getElementById('fullName').value.trim(),
+      dob: document.getElementById('dob').value,
+      sex: document.getElementById('sex').value,
+      nationality: document.getElementById('nationality').value.trim() || 'Nigerian',
+      height: document.getElementById('height').value.trim(),
+      playingPosition: document.getElementById('playingPosition').value,
+      specialFeatures: document.getElementById('specialFeatures').value.trim(),
+      homeAddress: document.getElementById('homeAddress').value.trim(),
+      fatherName: document.getElementById('fatherName').value.trim(),
+      motherName: document.getElementById('motherName').value.trim(),
+      guardianPhone: document.getElementById('guardianPhone') ? document.getElementById('guardianPhone').value.trim() : '',
+      photoUrl: currentPhotoDataUrl || 'assets/images/logo.png',
+      submittedAt: new Date().toLocaleDateString('en-GB')
+    };
+
+    // Save to LocalStorage
+    try {
+      const existing = JSON.parse(localStorage.getItem('megarise_registrations') || '[]');
+      existing.unshift(formData);
+      localStorage.setItem('megarise_registrations', JSON.stringify(existing));
+    } catch (err) {
+      console.warn("Storage error:", err);
+    }
+
+    // Populate Printable Slip
+    populatePrintableSlip(formData);
+
+    // Show Success Modal
+    showRegistrationSuccessModal(formData);
+  });
+}
+
+// Populate the official paper replica registration slip
+function populatePrintableSlip(data) {
+  const slipContainer = document.getElementById('printableRegistrationSlip');
+  if (!slipContainer) return;
+
+  slipContainer.innerHTML = `
+    <div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 25px; border: 2px solid #09172e; background: #fff; color: #111;">
+      <!-- Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #d4af37; padding-bottom: 15px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="assets/images/logo.png" alt="Megarise Crest" style="width: 85px; height: 85px; object-fit: contain;">
+          <div>
+            <h1 style="font-size: 24px; font-weight: 800; color: #09172e; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">MEGARISE FOOTBALL ACADEMY</h1>
+            <p style="margin: 3px 0 0 0; font-size: 13px; color: #475569; font-weight: 600;">The Command Police Barracks, Along Constitution Road, Kaduna</p>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #b45309; font-weight: 700;">Affiliated with Kaduna FA • Phone: +234 803 618 4788</p>
+            <p style="margin: 2px 0 0 0; font-size: 12px; color: #2563eb;">www.MegariseFootballAcademy.com</p>
+          </div>
+        </div>
+        <div style="width: 110px; height: 130px; border: 2px dashed #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #f8fafc;">
+          ${data.photoUrl ? `<img src="${data.photoUrl}" style="width: 100%; height: 100%; object-fit: cover;">` : `<span style="font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase;">AFFIX PASSPORT<br>PHOTO</span>`}
+        </div>
+      </div>
+
+      <div style="text-align: center; margin: 15px 0 10px 0;">
+        <h2 style="font-size: 18px; font-weight: 800; text-decoration: underline; margin: 0; text-transform: uppercase; letter-spacing: 1px;">PLAYER REGISTRATION FORM</h2>
+        <p style="font-style: italic; font-size: 12px; color: #64748b; margin: 4px 0 0 0;">Please complete all sections clearly.</p>
+        <p style="font-size: 12px; font-weight: bold; color: #09172e; margin-top: 4px;">Application Ref: <span style="color: #b45309;">${data.regId}</span> | Date: ${data.submittedAt}</p>
+      </div>
+
+      <!-- Form Details Table -->
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 15px;">
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold; width: 22%;">Full Name:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${data.fullName}</strong></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Date of Birth:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569; width: 35%;">${data.dob}</td>
+          <td style="padding: 8px 4px; font-weight: bold; width: 12%;">Sex:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.sex}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Nationality:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.nationality}</td>
+          <td style="padding: 8px 4px; font-weight: bold;">Height:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;">${data.height || 'N/A'}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Playing Position:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3"><strong>${data.playingPosition}</strong></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Special Features:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.specialFeatures || 'None specified'}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Home Address:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.homeAddress}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Father’s Name:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.fatherName}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 4px; font-weight: bold;">Mother’s Name:</td>
+          <td style="padding: 8px 4px; border-bottom: 1px solid #475569;" colspan="3">${data.motherName}</td>
+        </tr>
+      </table>
+
+      <!-- Declaration -->
+      <div style="margin-top: 25px; border-top: 1px solid #94a3b8; padding-top: 15px;">
+        <h3 style="font-size: 13px; font-weight: 800; margin: 0 0 5px 0; text-transform: uppercase;">DECLARATION</h3>
+        <p style="font-size: 12px; line-height: 1.5; margin: 0;">
+          I/We solemnly and sincerely affirm that the information provided here is true and that I/we will adhere to the Academy's rules and regulations.
+        </p>
+        <p style="font-size: 12px; margin: 12px 0 15px 0;">Signed this <u>&nbsp; ${new Date().getDate()} &nbsp;</u> day of <u>&nbsp; ${new Date().toLocaleString('default', { month: 'long', year: 'numeric' })} &nbsp;</u></p>
+        
+        <div style="display: flex; justify-content: space-between; margin-top: 25px; font-size: 13px;">
+          <div style="width: 45%;">
+            <div style="border-bottom: 1px solid #111; height: 25px;"></div>
+            <p style="margin: 4px 0 0 0; font-weight: bold;">Father’s / Guardian’s Signature</p>
+          </div>
+          <div style="width: 45%;">
+            <div style="border-bottom: 1px solid #111; height: 25px; font-style: italic; padding-left: 5px;">${data.fullName}</div>
+            <p style="margin: 4px 0 0 0; font-weight: bold;">Player’s Signature</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Use Section -->
+      <div style="margin-top: 30px; border-top: 2px dashed #64748b; padding-top: 15px;">
+        <div style="text-align: center; margin-bottom: 10px;">
+          <span style="font-weight: 800; font-size: 13px; background: #e2e8f0; padding: 3px 12px; text-transform: uppercase;">OFFICIAL USE</span>
+        </div>
+        <p style="font-size: 13px; margin: 6px 0 3px 0; font-weight: bold;">Coach Comment:</p>
+        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+
+        <p style="font-size: 13px; margin: 15px 0 3px 0; font-weight: bold;">Chairman’s Comment:</p>
+        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+        <div style="border-bottom: 1px solid #94a3b8; height: 22px;"></div>
+      </div>
+
+      <div style="text-align: center; margin-top: 25px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+        MEGARISE FOOTBALL ACADEMY • KADUNA, NIGERIA
+      </div>
+    </div>
+  `;
+}
+
+// Show Registration Success Modal
+function showRegistrationSuccessModal(data) {
+  const modal = document.getElementById('regSuccessModal');
+  if (!modal) return;
+
+  const refEl = document.getElementById('modalRegRef');
+  const nameEl = document.getElementById('modalPlayerName');
+  if (refEl) refEl.textContent = data.regId;
+  if (nameEl) nameEl.textContent = data.fullName;
+
+  // WhatsApp quick button for registration
+  const waBtn = document.getElementById('modalWhatsAppBtn');
+  if (waBtn) {
+    waBtn.onclick = () => {
+      const msg = `*NEW PLAYER REGISTRATION - MEGARISE FOOTBALL ACADEMY*
+Reg ID: ${data.regId}
+Name: ${data.fullName}
+DOB: ${data.dob} (${data.sex})
+Position: ${data.playingPosition}
+Special Features: ${data.specialFeatures || 'None'}
+Address: ${data.homeAddress}
+Father: ${data.fatherName}
+Mother: ${data.motherName}
+Phone: ${data.guardianPhone || '+234...'}
+Location: The Command Police Barracks, Kaduna`;
+      openWhatsAppInquiry(msg);
+    };
+  }
+
+  // Print button
+  const printBtn = document.getElementById('modalPrintBtn');
+  if (printBtn) {
+    printBtn.onclick = () => {
+      window.print();
+    };
+  }
+
+  modal.classList.remove('hidden');
+}
+
+function closeRegModal() {
+  const modal = document.getElementById('regSuccessModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+// Player Roster & Profile Interactive Filter
+const dummyPlayers = [
+  {
+    id: 1,
+    name: "Ibrahim 'Rashidi' Musa",
+    squad: "U-17",
+    category: "forward",
+    position: "Centre Forward (Striker)",
+    number: 9,
+    height: "179 cm",
+    foot: "Right (Strong Left)",
+    dob: "14 May 2009",
+    place: "Kaduna South, Kaduna",
+    stats: { pace: 89, shooting: 91, dribbling: 84, passing: 76, physical: 82 },
+    bio: "Prolific finisher with deadly instinct in the penalty box and explosive burst of pace. Top scorer in recent Kaduna grassroots invitational matches.",
+    specialFeatures: "High sprint speed, accurate aerial heading, aggressive pressing",
+    image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 2,
+    name: "Emmanuel Chidiebere",
+    squad: "U-17",
+    category: "midfielder",
+    position: "Central Attacking Midfield",
+    number: 10,
+    height: "174 cm",
+    foot: "Left Footed",
+    dob: "22 Aug 2009",
+    place: "Barnawa, Kaduna",
+    stats: { pace: 82, shooting: 85, dribbling: 92, passing: 90, physical: 74 },
+    bio: "Visionary playmaker with sublime vision and ball control. Dictates the tempo of the midfield with pinpoint through balls and set-piece specialty.",
+    specialFeatures: "Left-footed playmaker, free-kick specialist, high tactical IQ",
+    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 3,
+    name: "Abubakar 'Wall' Sadiq",
+    squad: "U-17",
+    category: "goalkeeper",
+    position: "Goalkeeper",
+    number: 1,
+    height: "184 cm",
+    foot: "Right",
+    dob: "05 Jan 2009",
+    place: "Tudun Wada, Kaduna",
+    stats: { pace: 70, shooting: 45, dribbling: 60, passing: 81, physical: 88, reflexes: 93 },
+    bio: "Commanding shot-stopper with outstanding reach, rapid reflexes, and fearless aerial presence in 1v1 duels. Organizes the defensive line with great vocal authority.",
+    specialFeatures: "Penalty stopper, athletic diving reflexes, excellent distribution",
+    image: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 4,
+    name: "Usman Danladi",
+    squad: "U-15",
+    category: "midfielder",
+    position: "Defensive Midfielder (Anchor)",
+    number: 6,
+    height: "168 cm",
+    foot: "Both (Ambidextrous)",
+    dob: "11 Feb 2011",
+    place: "Malali, Kaduna",
+    stats: { pace: 80, shooting: 72, dribbling: 79, passing: 86, physical: 84 },
+    bio: "Tireless engine in the center of the pitch. Breaks up opposition attacks cleanly with precise tackles and initiates quick transitions to wingers.",
+    specialFeatures: "Box-to-box stamina, clean ball recovery, disciplined tactical discipline",
+    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 5,
+    name: "Victor Kelechi",
+    squad: "U-15",
+    category: "forward",
+    position: "Left Winger",
+    number: 11,
+    height: "165 cm",
+    foot: "Right",
+    dob: "19 Nov 2011",
+    place: "Sabon Tasha, Kaduna",
+    stats: { pace: 93, shooting: 82, dribbling: 88, passing: 78, physical: 70 },
+    bio: "Electric pace down the flanks. Excellent dribbling capability in tight spaces with cut-inside finishing ability that troubles opposing fullbacks.",
+    specialFeatures: "Explosive acceleration, close dribbling, crossing precision",
+    image: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 6,
+    name: "Kabir 'Tank' Aliyu",
+    squad: "U-15",
+    category: "defender",
+    position: "Centre Back (Captain)",
+    number: 4,
+    height: "176 cm",
+    foot: "Right",
+    dob: "08 Oct 2011",
+    place: "Kawo, Kaduna",
+    stats: { pace: 78, shooting: 58, dribbling: 66, passing: 82, physical: 88 },
+    bio: "Rock-solid defensive leader. Exceptional timing in slide tackles and commanding in aerial challenges. Natural leadership on and off the pitch.",
+    specialFeatures: "Aerial dominance, captain's leadership, defensive reading of the game",
+    image: "https://images.unsplash.com/photo-1543351611-58f69d7c1781?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 7,
+    name: "Godwin Sunday",
+    squad: "U-13",
+    category: "defender",
+    position: "Right Wing Back",
+    number: 2,
+    height: "156 cm",
+    foot: "Right",
+    dob: "15 Mar 2013",
+    place: "Constitution Road, Kaduna",
+    stats: { pace: 84, shooting: 62, dribbling: 76, passing: 78, physical: 72 },
+    bio: "Energetic young wingback who covers the entire right corridor. Delivers accurate crosses while showing impressive recovery pace and work rate.",
+    specialFeatures: "Speed endurance, crisp crossing, recovery tackling",
+    image: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 8,
+    name: "Aliyu Mohammed",
+    squad: "U-13",
+    category: "forward",
+    position: "Right Winger / Inside Forward",
+    number: 7,
+    height: "158 cm",
+    foot: "Left Footed",
+    dob: "30 Jun 2013",
+    place: "Rigasa, Kaduna",
+    stats: { pace: 87, shooting: 79, dribbling: 85, passing: 75, physical: 69 },
+    bio: "Exciting, skillful young winger with sharp footwork, close dribbling, and fearless attacking instincts in Kaduna youth friendlies.",
+    specialFeatures: "Quick feet, confident 1v1 take-ons, smart off-the-ball runs",
+    image: "https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80"
+  }
+];
+
+function initPlayerRoster() {
+  const container = document.getElementById('playersGrid');
+  if (!container) return;
+
+  let currentSquadFilter = 'all';
+  let currentPosFilter = 'all';
+  let currentSearch = '';
+
+  const render = () => {
+    const filtered = dummyPlayers.filter(p => {
+      const matchSquad = currentSquadFilter === 'all' || p.squad.toLowerCase() === currentSquadFilter.toLowerCase();
+      const matchPos = currentPosFilter === 'all' || p.category.toLowerCase() === currentPosFilter.toLowerCase();
+      const matchSearch = currentSearch === '' || p.name.toLowerCase().includes(currentSearch.toLowerCase()) || p.position.toLowerCase().includes(currentSearch.toLowerCase());
+      return matchSquad && matchPos && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full text-center py-12 bg-slate-900/40 rounded-2xl border border-slate-800 p-8">
+          <i class="fa-solid fa-users-slash text-4xl text-amber-400/60 mb-3"></i>
+          <h3 class="text-xl font-bold text-white mb-1">No Players Found</h3>
+          <p class="text-slate-400 text-sm">Try clearing your filters or search term to see more players.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(player => `
+      <div class="group bg-slate-900/90 border border-slate-800 hover:border-amber-400/60 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 flex flex-col">
+        <!-- Player Header & Badge -->
+        <div class="relative h-64 bg-slate-950 overflow-hidden">
+          <img src="${player.image}" alt="${player.name}" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" onerror="this.onerror=null; this.src='assets/images/logo.png'; this.className='w-full h-full object-contain p-8 opacity-40';">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/40"></div>
+          
+          <div class="absolute top-3 left-3 bg-blue-950/90 border border-amber-400/40 text-amber-300 font-bold px-3 py-1 rounded-full text-xs shadow-md">
+            ${player.squad} Squad
+          </div>
+          <div class="absolute top-3 right-3 w-10 h-10 rounded-full bg-amber-400 text-slate-950 font-black text-base flex items-center justify-center shadow-lg font-heading">
+            #${player.number}
+          </div>
+
+          <div class="absolute bottom-3 left-3 right-3">
+            <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">${player.position}</span>
+            <h3 class="text-xl font-black text-white leading-tight font-heading group-hover:text-amber-400 transition-colors">${player.name}</h3>
+          </div>
+        </div>
+
+        <!-- Body Details -->
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div class="space-y-2 mb-4 text-xs text-slate-300">
+            <div class="flex justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-slate-400">Preferred Foot:</span>
+              <span class="font-bold text-white">${player.foot}</span>
+            </div>
+            <div class="flex justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-slate-400">Height:</span>
+              <span class="font-bold text-white">${player.height}</span>
+            </div>
+            <div class="flex justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-slate-400">Origin / Base:</span>
+              <span class="font-bold text-white">${player.place}</span>
+            </div>
+          </div>
+
+          <!-- Quick Stats Preview -->
+          <div class="grid grid-cols-3 gap-2 py-2 px-3 bg-slate-950/60 rounded-xl border border-slate-800/80 mb-4 text-center">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">Pace</div>
+              <div class="text-sm font-bold text-amber-400">${player.stats.pace}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">Pass</div>
+              <div class="text-sm font-bold text-white">${player.stats.passing}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase font-semibold">Dribble</div>
+              <div class="text-sm font-bold text-emerald-400">${player.stats.dribbling}</div>
+            </div>
+          </div>
+
+          <button onclick="openPlayerModal(${player.id})" class="w-full bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2">
+            <span>View Scouting Profile</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  // Setup Filter Buttons
+  const squadBtns = document.querySelectorAll('.squad-filter-btn');
+  squadBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      squadBtns.forEach(b => {
+        b.classList.remove('bg-amber-400', 'text-slate-950');
+        b.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      btn.classList.add('bg-amber-400', 'text-slate-950');
+      btn.classList.remove('bg-slate-900', 'text-slate-300');
+      currentSquadFilter = btn.dataset.squad;
+      render();
+    });
+  });
+
+  const posSelect = document.getElementById('positionFilterSelect');
+  if (posSelect) {
+    posSelect.addEventListener('change', (e) => {
+      currentPosFilter = e.target.value;
+      render();
+    });
+  }
+
+  const searchInput = document.getElementById('playerSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value.trim();
+      render();
+    });
+  }
+
+  render();
+}
+
+// Open Player Detail Modal
+window.openPlayerModal = function(playerId) {
+  const player = dummyPlayers.find(p => p.id === playerId);
+  if (!player) return;
+
+  const modal = document.getElementById('playerDetailModal');
+  const content = document.getElementById('playerModalContent');
+  if (!modal || !content) return;
+
+  content.innerHTML = `
+    <div class="relative bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden max-w-2xl w-full mx-4 shadow-2xl text-left">
+      <!-- Close Button -->
+      <button onclick="closePlayerModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Photo Side -->
+        <div class="relative h-64 md:h-auto min-h-[300px] bg-slate-950">
+          <img src="${player.image}" alt="${player.name}" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='assets/images/logo.png';">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <span class="inline-block bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+              #${player.number} • ${player.squad} Squad
+            </span>
+            <h2 class="text-2xl font-black text-white font-heading">${player.name}</h2>
+            <p class="text-emerald-400 text-xs font-bold uppercase tracking-wider">${player.position}</p>
+          </div>
+        </div>
+
+        <!-- Details Side -->
+        <div class="p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 border-b border-slate-800 pb-1">
+              Scouting Bio & Physical Metrics
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">${player.bio}</p>
+
+            <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+              <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">Date of Birth</span>
+                <span class="font-bold text-white">${player.dob}</span>
+              </div>
+              <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">Preferred Foot</span>
+                <span class="font-bold text-white">${player.foot}</span>
+              </div>
+              <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">Height</span>
+                <span class="font-bold text-white">${player.height}</span>
+              </div>
+              <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">Hometown</span>
+                <span class="font-bold text-white">${player.place}</span>
+              </div>
+            </div>
+
+            <div class="bg-blue-950/40 border border-blue-800/40 p-3 rounded-xl mb-4 text-xs">
+              <span class="font-bold text-amber-300 block mb-0.5">Special Skillset:</span>
+              <span class="text-slate-300">${player.specialFeatures}</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="openWhatsAppInquiry('Hello Megarise Academy, I am a scout/coach interested in inquiring about player #${player.number} ${player.name} (${player.squad} squad).')" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>Scout / Inquire via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  modal.classList.remove('hidden');
+};
+
+window.closePlayerModal = function() {
+  const modal = document.getElementById('playerDetailModal');
+  if (modal) modal.classList.add('hidden');
+};
+
+// Contact Form Handler
+function initContactForm() {
+  const form = document.getElementById('contactMessageForm');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const phone = document.getElementById('contactPhone').value.trim();
+    const subject = document.getElementById('contactSubject').value;
+    const message = document.getElementById('contactMessage').value.trim();
+
+    const fullMessage = `*NEW CONTACT MESSAGE - MEGARISE FOOTBALL ACADEMY*
+From: ${name}
+Phone: ${phone}
+Email: ${email || 'N/A'}
+Subject: ${subject}
+Message: ${message}`;
+
+    openWhatsAppInquiry(fullMessage);
+    form.reset();
+    alert("Thank you! Your message has been prepared. You can also chat directly on WhatsApp with our academy director.");
+  });
+}

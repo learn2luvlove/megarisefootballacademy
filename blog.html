@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Football Insights | Megarise Football Academy - Kaduna</title>
+  <meta name="description" content="Read insights on grassroots football development in Kaduna, youth sports community impact, and modern player nutrition & discipline from Megarise Football Academy.">
+  
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            megarise: {
+              navy: '#09172e',
+              dark: '#050e1d',
+              lightNavy: '#12284c',
+              card: '#0d1e38',
+              gold: '#d4af37',
+              goldLight: '#f3d068',
+              goldDark: '#a9831c',
+              green: '#10b981',
+              emerald: '#059669'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-megarise-dark text-slate-100 font-body antialiased flex flex-col min-h-screen selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-blue-950 via-megarise-navy to-blue-950 border-b border-amber-400/20 py-2 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/10 text-amber-300 border border-amber-400/30">
+          <i class="fa-solid fa-newspaper text-emerald-400"></i>
+          ACADEMY JOURNAL
+        </span>
+        <span class="text-slate-300">Insights, Grassroots Analysis & Football Development in Northern Nigeria</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="tel:+2348036184788" class="hover:text-amber-300 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-phone text-amber-400 text-[11px]"></i>
+          <span>+234 803 618 4788</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-megarise-navy/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/images/logo.png" alt="Megarise Crest" class="h-14 w-14 object-contain">
+        <div>
+          <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white block leading-tight">
+            MEGARISE
+          </span>
+          <span class="block text-[10px] sm:text-xs text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">
+            FOOTBALL ACADEMY
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <a href="index.html" class="hover:text-amber-300 transition-colors">Home</a>
+        <a href="about.html" class="hover:text-amber-300 transition-colors">About Us</a>
+        <a href="programs.html" class="hover:text-amber-300 transition-colors">Squads & Training</a>
+        <a href="players.html" class="hover:text-amber-300 transition-colors">Player Profiles</a>
+        <a href="register.html" class="hover:text-amber-300 transition-colors">Player Registration</a>
+        <a href="blog.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Blog & News</a>
+        <a href="contact.html" class="hover:text-amber-300 transition-colors">Contact & Ground</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="lg:hidden text-slate-200 hover:text-amber-400 p-2 text-xl">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden bg-megarise-navy border-b border-slate-800 px-6 py-5 space-y-4 text-base font-semibold">
+      <a href="index.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Home</a>
+      <a href="about.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">About Us</a>
+      <a href="programs.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Squads & Training</a>
+      <a href="players.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Profiles</a>
+      <a href="register.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Registration</a>
+      <a href="blog.html" class="block text-amber-400 py-1 border-l-2 border-amber-400 pl-3">Blog & News</a>
+      <a href="contact.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Contact & Venue</a>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="py-16 bg-gradient-to-b from-megarise-navy via-slate-900 to-megarise-dark border-b border-slate-800 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+      <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-widest bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+        Megarise Academy Thought Leadership
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black font-heading text-white">
+        Blog, Insights & Academy News
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">
+        Deep dives into grassroots football development, sports unity in Kaduna, and practical fitness advice for young African athletes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Articles Showcase Container -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+    
+    <!-- Article 1: Grassroots Football Development in Kaduna -->
+    <article id="article-1" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 relative h-72 lg:h-auto min-h-[320px]">
+          <img src="assets/images/hero_football_training.jpg" alt="Grassroots Football in Kaduna" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent lg:hidden"></div>
+        </div>
+
+        <div class="lg:col-span-7 p-8 sm:p-12 space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider">
+              Talent Development
+            </span>
+            <span class="text-xs text-slate-400">By Technical Director • 6 min read</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black font-heading text-white leading-tight">
+            Grassroots Football in Kaduna: Unlocking the Untapped Potential of Northern Nigeria's Young Talents
+          </h2>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p>
+              Kaduna State occupies an indelible place in the history of Nigerian and African football. From the legendary 1994 Africa Cup of Nations winning squads to Olympic gold medalists, the streets, secondary schools, and military barracks of Kaduna have historically produced some of the continent's most electric wingers, lethal strikers, and resolute defenders.
+            </p>
+            <p>
+              However, modern football has evolved drastically. Natural athletic ability and street dribbling flair, while invaluable, are no longer sufficient to secure professional contracts in Europe or the Nigeria Premier Football League (NPFL). Today's global game demands tactical literacy: understanding pressing triggers, executing rapid transitions, mastering the half-spaces, and maintaining positional discipline over 90 minutes.
+            </p>
+            <blockquote class="border-l-4 border-amber-400 pl-4 py-1 italic text-amber-200 bg-amber-400/5 rounded-r-xl">
+              "Talent is like raw gold buried in the Kaduna earth. Without scientific refining, structured coaching, and moral discipline, it remains merely potential."
+            </blockquote>
+            <p>
+              At <strong>Megarise Football Academy</strong>, established in 2026 and registered with the Kaduna FA, we are reimagining youth development. By bringing structured European-standard coaching to <strong>The Command Police Barracks along Constitution Road</strong>, we provide our U-13, U-15, and U-17 players with video tactical breakdowns, individual skill tracking, and direct exposure to licensed national and international scouts.
+            </p>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between border-t border-slate-800 text-xs">
+            <span class="text-slate-400">Tags: #KadunaFA #Grassroots #YouthDevelopment</span>
+            <button onclick="openWhatsAppInquiry('Hello Megarise FA, I just read your article on Grassroots Football in Kaduna and would like to learn more about the academy.')" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 2: How Sports Brings People Together -->
+    <article id="article-2" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        
+        <div class="lg:col-span-7 p-8 sm:p-12 space-y-5 order-2 lg:order-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="bg-emerald-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider">
+              Community & Social Impact
+            </span>
+            <span class="text-xs text-slate-400">By Academy Welfare Officer • 5 min read</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black font-heading text-white leading-tight">
+            More Than a Game: How Youth Football Unites Communities and Builds Character in Kaduna
+          </h2>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p>
+              In a cosmopolitan and diverse city like Kaduna, sports—and football in particular—serves as the ultimate bridge across ethnic, religious, and socioeconomic boundaries. When eleven young men put on identical academy jerseys and step onto the pitch at The Command Police Barracks, personal differences instantly fade into background noise.
+            </p>
+            <p>
+              On that pitch, there is only one language spoken: the language of team trust, selfless passing, mutual encouragement, and shared victory. A forward from Barnawa celebrates locked in an embrace with a midfielder from Tudun Wada and a defender from Kawo. In a world full of social distractions, football creates brotherhood.
+            </p>
+            <blockquote class="border-l-4 border-emerald-400 pl-4 py-1 italic text-emerald-200 bg-emerald-400/5 rounded-r-xl">
+              "The discipline learned at 2:30 PM on a dusty Saturday afternoon under the coach's whistle shapes how a boy talks to his parents, handles failure at school, and leads his household tomorrow."
+            </blockquote>
+            <p>
+              Megarise Football Academy is committed to keeping youth focused, engaged, and ambitious. We instill a strict code of conduct: respect for referees, punctuality, zero tolerance for substance abuse or street violence, and a strong emphasis on continuing academic education. Football builds the body, but character sustains the man.
+            </p>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between border-t border-slate-800 text-xs">
+            <span class="text-slate-400">Tags: #KadunaUnity #YouthEmpowerment #Character</span>
+            <button onclick="openWhatsAppInquiry('Hello Megarise FA, I enjoyed reading your article on how sports unites Kaduna communities.')" class="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative h-72 lg:h-auto min-h-[320px] order-1 lg:order-2">
+          <img src="assets/images/team_celebration.jpg" alt="Sports Bringing People Together" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent lg:hidden"></div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Article 3: Nutrition, Discipline and Sports Science for African Youth -->
+    <article id="article-3" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 relative h-72 lg:h-auto min-h-[320px]">
+          <img src="assets/images/coach_drills.jpg" alt="Nutrition and Discipline for Young Athletes" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent lg:hidden"></div>
+        </div>
+
+        <div class="lg:col-span-7 p-8 sm:p-12 space-y-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="bg-blue-400 text-slate-950 font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider">
+              Sports Science & Nutrition
+            </span>
+            <span class="text-xs text-slate-400">By Academy Conditioning Staff • 7 min read</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-black font-heading text-white leading-tight">
+            The Young Athlete's Blueprint: Nutrition, Discipline, and Mental Toughness for Academy Players
+          </h2>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p>
+              Many young footballers in Nigeria believe that sports performance depends solely on natural endurance or expensive imported supplements. In reality, elite athletic physiology can be developed using everyday, affordable Nigerian foodstuffs when combined with smart nutritional timing and proper sleep hygiene.
+            </p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="font-bold text-amber-400 block mb-1">Pre-Training Fuel (2-3 hrs before):</span>
+                <span class="text-slate-300">Slow-digesting carbs such as boiled sweet potatoes, beans with plantain, or brown rice. Avoid heavy oily soups right before running.</span>
+              </div>
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="font-bold text-emerald-400 block mb-1">Recovery Fuel (Within 45 mins):</span>
+                <span class="text-slate-300">Clean protein and hydration: Boiled eggs, local milk/yogurt, bananas, and plenty of clean water with a pinch of salt for electrolytes.</span>
+              </div>
+            </div>
+
+            <p>
+              Equally critical is <strong>hydration</strong> in Northern Nigeria's dry, sunny climate. Dehydration by just 2% reduces sprint speed by 5% and doubles the risk of muscle cramps and hamstring strains during weekend sessions at The Command Police Barracks. Players should sip water steadily throughout the day, not only when thirsty on the pitch.
+            </p>
+            <p>
+              Finally, <strong>mental toughness</strong> is the ultimate filter. When a referee makes a harsh call, or when the coach benches a player for tactical reasons, the true professional responds with deeper effort, not complaints. At Megarise, we teach our boys that setbacks are merely data points for growth.
+            </p>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between border-t border-slate-800 text-xs">
+            <span class="text-slate-400">Tags: #Nutrition #SportsScience #MentalToughness</span>
+            <button onclick="openWhatsAppInquiry('Hello Megarise FA, I read your article on player nutrition and would like to ask questions.')" class="text-blue-400 hover:text-blue-300 font-bold flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Newsletter & Trial CTA -->
+  <section class="py-16 bg-gradient-to-r from-blue-950 via-megarise-navy to-slate-950 border-t border-slate-800 text-center">
+    <div class="max-w-4xl mx-auto px-4 space-y-5">
+      <h3 class="text-2xl sm:text-3xl font-black font-heading text-white">
+        Stay Connected With Megarise Football Academy
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+        Follow our tournament match reports, scouting updates, and player spotlights as we train every weekend in Kaduna.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="register.html" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl">
+          Apply for Trials
+        </a>
+        <button onclick="openWhatsAppInquiry('Hello Megarise Academy, I would like to subscribe to updates and match reports.')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-megarise-dark border-t border-slate-800 text-slate-400 text-xs py-14 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="Megarise Crest" class="w-12 h-12 object-contain">
+          <div>
+            <span class="font-heading font-black text-lg text-white block leading-tight">MEGARISE</span>
+            <span class="block text-[10px] text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">FOOTBALL ACADEMY</span>
+          </div>
+        </div>
+        <p class="text-slate-400 leading-relaxed text-xs">
+          Established in 2026. Empowering Kaduna's grassroots football talents through technical discipline, academic balance, and professional pathways.
+        </p>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">
+          <i class="fa-solid fa-certificate text-amber-400"></i> Affiliated with Kaduna FA
+        </span>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Navigation</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:text-amber-400 transition-colors">Home Page</a></li>
+          <li><a href="about.html" class="hover:text-amber-400 transition-colors">About Us</a></li>
+          <li><a href="programs.html" class="hover:text-amber-400 transition-colors">Squads (U-13, U-15, U-17)</a></li>
+          <li><a href="players.html" class="hover:text-amber-400 transition-colors">Player Profiles</a></li>
+          <li><a href="register.html" class="hover:text-amber-400 transition-colors">Player Registration Form</a></li>
+          <li><a href="blog.html" class="text-amber-400 font-bold">Blog & News Articles</a></li>
+          <li><a href="contact.html" class="hover:text-amber-400 transition-colors">Contact & Ground Map</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Training Pitch</h4>
+        <p class="text-slate-300 font-semibold leading-relaxed">
+          Inside The Command Police Barracks,<br>
+          Along Constitution Road,<br>
+          Kaduna, Kaduna State, Nigeria.
+        </p>
+        <div class="pt-2">
+          <span class="text-amber-400 font-bold block">Sessions:</span>
+          <span>Saturdays & Sundays</span><br>
+          <span class="text-white font-bold">2:30 PM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Direct Contacts</h4>
+        <div class="space-y-2">
+          <a href="tel:+2348036184788" class="flex items-center gap-2 hover:text-amber-400 transition-colors">
+            <i class="fa-solid fa-phone text-amber-400"></i>
+            <span class="font-bold text-white">+234 803 618 4788</span>
+          </a>
+          <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>WhatsApp Direct Line</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[11px]">
+      <div>
+        &copy; <span class="current-year">2026</span> <strong>Megarise Football Academy</strong>. All Rights Reserved.
+      </div>
+      <div>
+        Registered with Kaduna FA • Constitution Road, Kaduna
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 border-2 border-white/20 gold-glow">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

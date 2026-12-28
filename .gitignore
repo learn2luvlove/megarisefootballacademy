@@ -1,0 +1,10 @@
+# OS generated files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor / IDE folders
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Megarise Football Academy | Kaduna, Nigeria - Rising to Greatness</title>
+  <meta name="description" content="Official website of Megarise Football Academy, based in Kaduna, Nigeria. Affiliated with Kaduna FA. Training elite youth talents in U-13, U-15, and U-17 categories at The Command Police Barracks, Constitution Road, Kaduna.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            megarise: {
+              navy: '#09172e',
+              dark: '#050e1d',
+              lightNavy: '#12284c',
+              card: '#0d1e38',
+              gold: '#d4af37',
+              goldLight: '#f3d068',
+              goldDark: '#a9831c',
+              green: '#10b981',
+              emerald: '#059669'
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-megarise-dark text-slate-100 font-body antialiased flex flex-col min-h-screen selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-blue-950 via-megarise-navy to-blue-950 border-b border-amber-400/20 py-2 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/10 text-amber-300 border border-amber-400/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+          OFFICIAL FA AFFILIATION
+        </span>
+        <span class="text-slate-300 hidden md:inline">Registered with the <strong>Kaduna FA</strong> • Admissions Open (U-13, U-15, U-17)</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="tel:+2348036184788" class="hover:text-amber-300 transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-phone text-amber-400 text-[11px]"></i>
+          <span>+234 803 618 4788</span>
+        </a>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="hidden sm:flex items-center gap-1 text-slate-400">
+          <i class="fa-regular fa-clock text-amber-400 text-[11px]"></i>
+          <span>Sat & Sun: 2:30 PM - 6:00 PM</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-50 bg-megarise-navy/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo & Name -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <img src="assets/images/logo.png" alt="Megarise Football Academy Crest" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md">
+        <div>
+          <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-white block leading-tight">
+            MEGARISE
+          </span>
+          <span class="block text-[10px] sm:text-xs text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">
+            FOOTBALL ACADEMY
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <a href="index.html" class="text-amber-400 border-b-2 border-amber-400 pb-1">Home</a>
+        <a href="about.html" class="hover:text-amber-300 transition-colors">About Us</a>
+        <a href="programs.html" class="hover:text-amber-300 transition-colors">Squads & Training</a>
+        <a href="players.html" class="hover:text-amber-300 transition-colors">Player Profiles</a>
+        <a href="register.html" class="hover:text-amber-300 transition-colors">Player Registration</a>
+        <a href="blog.html" class="hover:text-amber-300 transition-colors">Blog & News</a>
+        <a href="contact.html" class="hover:text-amber-300 transition-colors">Contact & Ground</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Navigation" class="lg:hidden text-slate-200 hover:text-amber-400 p-2 text-xl focus:outline-none">
+        <i id="menuIcon" class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileNav" class="hidden lg:hidden bg-megarise-navy border-b border-slate-800 px-6 py-5 space-y-4 text-base font-semibold">
+      <a href="index.html" class="block text-amber-400 py-1 border-l-2 border-amber-400 pl-3">Home</a>
+      <a href="about.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">About Us</a>
+      <a href="programs.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Squads & Training</a>
+      <a href="players.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Profiles</a>
+      <a href="register.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Player Registration</a>
+      <a href="blog.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Blog & News</a>
+      <a href="contact.html" class="block text-slate-200 hover:text-amber-300 py-1 pl-3">Contact & Venue</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[640px] lg:min-h-[720px] flex items-center overflow-hidden">
+    <!-- Hero Background Image -->
+    <div class="absolute inset-0 z-0">
+      <img src="assets/images/hero_football_training.jpg" alt="Megarise Football Academy Training in Kaduna" class="w-full h-full object-cover object-center transform scale-105 animate-pulse-slow">
+      <div class="absolute inset-0 hero-gradient-overlay"></div>
+      <div class="absolute inset-0 pitch-pattern opacity-40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-3xl space-y-6">
+        
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-blue-900/80 border border-amber-400/40 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+          <img src="assets/images/logo.png" alt="Megarise" class="w-5 h-5 object-contain">
+          <span class="text-amber-300 text-xs font-bold uppercase tracking-widest">
+            Kaduna State FA Registered • Est. 2026
+          </span>
+        </div>
+
+        <!-- Hero Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-heading text-white leading-tight tracking-tight">
+          NURTURING KADUNA’S <br>
+          <span class="gold-gradient-text">NEXT FOOTBALL GIANTS</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl font-normal">
+          Welcome to <strong>Megarise Football Academy</strong>. We discover raw grassroots talent across Kaduna State and forge them into disciplined, technically gifted, and tactically intelligent footballers ready for the national and international stage.
+        </p>
+
+        <!-- Key Information Grid Tag -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs">
+          <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700/80 p-3 rounded-xl">
+            <span class="text-amber-400 block font-bold text-sm">U-13 • U-15 • U-17</span>
+            <span class="text-slate-400 text-[11px]">Active Age Squads</span>
+          </div>
+          <div class="bg-slate-900/80 backdrop-blur-md border border-slate-700/80 p-3 rounded-xl">
+            <span class="text-white block font-bold text-sm">Sat & Sun: 2:30 - 6PM</span>
+            <span class="text-slate-400 text-[11px]">Weekend Intensive Sessions</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-900/80 backdrop-blur-md border border-slate-700/80 p-3 rounded-xl">
+            <span class="text-emerald-400 block font-bold text-sm">Command Police Barracks</span>
+            <span class="text-slate-400 text-[11px]">Constitution Rd, Kaduna</span>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+          <a href="register.html" class="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider py-4 px-8 rounded-xl shadow-xl shadow-amber-500/25 text-center transition-all transform hover:-translate-y-1">
+            <i class="fa-solid fa-clipboard-user mr-2"></i> Register for Trials
+          </a>
+          <button onclick="openWhatsAppInquiry()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm uppercase tracking-wider py-4 px-7 rounded-xl shadow-lg shadow-emerald-600/30 text-center transition-all flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>Chat via WhatsApp</span>
+          </button>
+          <a href="about.html" class="bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-bold text-sm py-4 px-6 rounded-xl text-center transition-all">
+            Learn Our Story
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Highlight Bar -->
+  <section class="bg-megarise-navy border-y border-slate-800 py-6 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="border-r border-slate-800 last:border-0 pr-3">
+        <div class="text-2xl sm:text-3xl font-black text-amber-400 font-heading">2026</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Founded in Kaduna</div>
+      </div>
+      <div class="border-r border-slate-800 last:border-0 pr-3">
+        <div class="text-2xl sm:text-3xl font-black text-white font-heading">3 Squads</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">U-13, U-15 & U-17</div>
+      </div>
+      <div class="border-r border-slate-800 last:border-0 pr-3">
+        <div class="text-2xl sm:text-3xl font-black text-emerald-400 font-heading">Kaduna FA</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Official Registration</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl font-black text-amber-400 font-heading">100% Secure</div>
+        <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mt-1">Command Police Barracks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision Section -->
+  <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Visual with Coach & Drills -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative rounded-3xl overflow-hidden border-2 border-slate-800 shadow-2xl gold-glow">
+          <img src="assets/images/coach_drills.jpg" alt="Megarise Coach Conducting Drills" class="w-full h-[420px] object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-megarise-dark via-transparent to-transparent"></div>
+          
+          <div class="absolute bottom-6 left-6 right-6 bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-amber-400/30">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950 font-black text-lg">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-black text-white uppercase tracking-wider">Holistic Player Development</h4>
+                <p class="text-xs text-slate-300">Technical ability, tactical maturity, mental toughness & discipline.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Badge -->
+        <div class="absolute -top-4 -right-4 bg-megarise-navy border-2 border-amber-400 text-amber-300 p-3 rounded-2xl shadow-xl flex items-center gap-2">
+          <img src="assets/images/logo.png" alt="Megarise Crest" class="w-8 h-8 object-contain">
+          <div class="text-left text-[11px] font-bold leading-tight">
+            <span>Official Academy</span><br>
+            <span class="text-white">Constitution Rd, Kaduna</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Mission, Vision & Pillars -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+            About Megarise Football Academy
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black font-heading text-white mt-3 leading-tight">
+            Building Champions On The Pitch and Leaders In Society
+          </h2>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Founded in 2026, <strong>Megarise Football Academy</strong> was born out of an urgent need to provide structured, world-class coaching to the boundless youth talent across Kaduna. Operating from the secure training pitch inside <strong>The Command Police Barracks, along Constitution Road</strong>, we combine tactical precision with character, education, and ethical values.
+        </p>
+
+        <!-- Mission & Vision Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          
+          <!-- Mission Card -->
+          <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl relative overflow-hidden group hover:border-amber-400/50 transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-blue-900/60 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3">
+              <i class="fa-solid fa-compass text-sm"></i>
+            </div>
+            <h3 class="text-base font-bold text-white font-heading uppercase tracking-wider mb-2">Our Mission</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              To discover, nurture, and empower Nigeria's grassroots football talent through world-class technical training, disciplined mentorship, academic balance, and professional exposure—propelling players from Kaduna to national teams and global leagues.
+            </p>
+          </div>
+
+          <!-- Vision Card -->
+          <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl relative overflow-hidden group hover:border-amber-400/50 transition-colors">
+            <div class="w-9 h-9 rounded-lg bg-emerald-900/60 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-3">
+              <i class="fa-solid fa-eye text-sm"></i>
+            </div>
+            <h3 class="text-base font-bold text-white font-heading uppercase tracking-wider mb-2">Our Vision</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              To become Northern Nigeria's benchmark football academy, renowned globally for cultivating tactically brilliant, mentally resilient, and socially responsible athletes who excel in professional football.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Pillar Checkmarks -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 text-xs font-semibold text-slate-200">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Kaduna FA Affiliation</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Tactical & Video Drills</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Domestic & Global Scouting</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Player Safety & Welfare</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Academic Balance Support</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+            <span>Competitive Match Play</span>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <a href="about.html" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-bold text-sm group">
+            <span>Read More About Our Leadership & Philosophy</span>
+            <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Squad Categories (U-13, U-15, U-17) -->
+  <section class="py-20 bg-megarise-navy border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+          Age Categories & Pathways
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-white mt-3">
+          Our Active Academy Squads
+        </h2>
+        <p class="text-slate-400 text-sm mt-2">
+          Tailored developmental programs matching physiological, tactical, and psychological growth stages.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- U-13 Juniors -->
+        <div class="bg-megarise-dark border border-slate-800 hover:border-amber-400/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group shadow-xl">
+          <div>
+            <div class="flex justify-between items-center mb-5">
+              <span class="text-xs font-black uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-500/30">
+                Foundational Stage
+              </span>
+              <span class="text-2xl font-black text-white font-heading">U-13</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-white font-heading mb-3 group-hover:text-amber-400 transition-colors">
+              Juniors Squad
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-6">
+              Builds a joyful love for football alongside coordination, first touch, dribbling confidence, basic passing, and strong teamwork habits.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Ball familiarity & first touch</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Agility, balance & coordination</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Passing triangles & teamwork</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Respect & school attendance</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="register.html" class="w-full bg-slate-900 group-hover:bg-amber-400 group-hover:text-slate-950 text-white font-bold py-3 rounded-xl text-center text-xs uppercase tracking-wider transition-all">
+            Register for U-13
+          </a>
+        </div>
+
+        <!-- U-15 Cadets (Featured) -->
+        <div class="bg-gradient-to-b from-blue-950/90 to-megarise-dark border-2 border-amber-400 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between relative shadow-2xl gold-glow">
+          <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+            Core Development Tier
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-5 mt-2">
+              <span class="text-xs font-black uppercase tracking-wider text-amber-300 bg-amber-950/80 px-3 py-1 rounded-full border border-amber-400/40">
+                Development Stage
+              </span>
+              <span class="text-2xl font-black text-amber-400 font-heading">U-15</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-white font-heading mb-3">
+              Cadets Squad
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-6">
+              Refines raw instinct into technical precision, positional awareness, 1v1 attacking/defending, and competitive friendly match play.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Tight-space control & passing</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Speed, agility & quickness (SAQ)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Positional shape & pressing cues</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Academic attendance monitoring</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="register.html" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-3 rounded-xl text-center text-xs uppercase tracking-wider transition-all shadow-md">
+            Register for U-15
+          </a>
+        </div>
+
+        <!-- U-17 Elite -->
+        <div class="bg-megarise-dark border border-slate-800 hover:border-amber-400/60 rounded-3xl p-7 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group shadow-xl">
+          <div>
+            <div class="flex justify-between items-center mb-5">
+              <span class="text-xs font-black uppercase tracking-wider text-blue-400 bg-blue-950/80 px-3 py-1 rounded-full border border-blue-500/30">
+                Showcase Pathway
+              </span>
+              <span class="text-2xl font-black text-white font-heading">U-17</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-white font-heading mb-3 group-hover:text-amber-400 transition-colors">
+              Elite Squad
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed mb-6">
+              High-intensity tactical conditioning, game intelligence, set-piece execution, and tournament preparation in Kaduna FA youth competitions.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Advanced tactical pressing & shape</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Physical endurance & core strength</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Kaduna FA Youth Tournaments</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fa-solid fa-check text-amber-400"></i>
+                <span>Dedicated player scouting profiles</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="register.html" class="w-full bg-slate-900 group-hover:bg-amber-400 group-hover:text-slate-950 text-white font-bold py-3 rounded-xl text-center text-xs uppercase tracking-wider transition-all">
+            Register for U-17
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Training Venue & Schedule Showcase -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-megarise-navy via-slate-900 to-blue-950 border border-slate-700/80 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 bg-amber-400/10 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-map-pin"></i> Training Ground & Timing
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-black font-heading text-white leading-tight">
+            The Command Police Barracks Pitch, Kaduna
+          </h2>
+
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Our academy operates from the secure, fenced, and disciplined grounds of <strong>The Command Police Barracks along Constitution Road, Kaduna</strong>. This location provides parents and players with complete peace of mind, disciplined security, and a focused sporting atmosphere.
+          </p>
+
+          <!-- Schedule Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            
+            <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center text-xl font-bold">
+                <i class="fa-regular fa-calendar-check"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 uppercase font-semibold block">Saturday Sessions</span>
+                <span class="text-base font-bold text-white">2:30 PM - 6:00 PM</span>
+                <span class="text-[11px] text-amber-300 block">Technical Drills & Tactical Shape</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-400/20 text-emerald-400 flex items-center justify-center text-xl font-bold">
+                <i class="fa-solid fa-stopwatch"></i>
+              </div>
+              <div>
+                <span class="text-xs text-slate-400 uppercase font-semibold block">Sunday Sessions</span>
+                <span class="text-base font-bold text-white">2:30 PM - 6:00 PM</span>
+                <span class="text-[11px] text-emerald-300 block">Match Scrimmages & Set Pieces</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <a href="contact.html" class="bg-white hover:bg-slate-100 text-slate-950 font-black text-xs uppercase tracking-wider py-3 px-6 rounded-xl transition-all flex items-center gap-2">
+              <i class="fa-solid fa-route text-amber-600"></i>
+              <span>Get Directions to Ground</span>
+            </a>
+            <a href="tel:+2348036184788" class="text-xs font-bold text-slate-300 hover:text-amber-400 flex items-center gap-2">
+              <i class="fa-solid fa-phone text-amber-400"></i>
+              <span>Call Academy Office: +234 803 618 4788</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Venue Card Visual -->
+        <div class="lg:col-span-5 bg-slate-950/90 border border-amber-400/30 p-6 rounded-2xl shadow-xl">
+          <div class="flex items-center gap-3 border-b border-slate-800 pb-4 mb-4">
+            <img src="assets/images/logo.png" alt="Megarise" class="w-10 h-10 object-contain">
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-wider">Visitor Guidelines</h3>
+              <p class="text-[11px] text-slate-400">Entering The Command Police Barracks</p>
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-xs text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i>
+              <span><strong>Gate Protocol:</strong> Mention at the barracks main gate that you are attending Megarise Football Academy training.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-shirt text-emerald-400 mt-0.5"></i>
+              <span><strong>Dress Code:</strong> Players should arrive in football boots, shin guards, and proper sports shorts/jersey.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-bottle-water text-blue-400 mt-0.5"></i>
+              <span><strong>Hydration:</strong> Bring an individual water bottle. Pure drinking water is also provided pitch-side.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-user-group text-amber-400 mt-0.5"></i>
+              <span><strong>Parents/Spectators:</strong> Designated spectator seating along the sideline for parents and registered scouts.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Player Profiles Teaser -->
+  <section class="py-20 bg-megarise-navy border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+            Scouting & Talent Spotlight
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black font-heading text-white mt-3">
+            Featured Academy Prospects
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">
+            Discover some of the rising talents training inside Megarise Football Academy in Kaduna.
+          </p>
+        </div>
+
+        <a href="players.html" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider py-3 px-5 rounded-xl transition-all flex items-center gap-2">
+          <span>View All Players & Squad Roster</span>
+          <i class="fa-solid fa-arrow-right text-[11px] text-amber-400"></i>
+        </a>
+      </div>
+
+      <!-- Quick 3 Player Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Player 1 -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 group shadow-xl">
+          <div class="relative h-60 bg-slate-950">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" alt="Ibrahim Musa" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/30"></div>
+            <div class="absolute top-3 left-3 bg-blue-950 border border-amber-400/40 text-amber-300 font-bold px-3 py-1 rounded-full text-xs">
+              U-17 Squad
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center font-heading">
+              #9
+            </div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Centre Forward (Striker)</span>
+              <h3 class="text-lg font-black text-white font-heading">Ibrahim 'Rashidi' Musa</h3>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-slate-300 line-clamp-2 mb-4">
+              Deadly finisher inside the penalty box with rapid burst of acceleration and high aerial leap.
+            </p>
+            <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-3">
+              <span class="text-slate-400">Preferred Foot: <strong class="text-white">Right</strong></span>
+              <a href="players.html" class="text-amber-400 hover:text-amber-300 font-bold">Profile Details &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player 2 -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 group shadow-xl">
+          <div class="relative h-60 bg-slate-950">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" alt="Emmanuel Chidiebere" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/30"></div>
+            <div class="absolute top-3 left-3 bg-blue-950 border border-amber-400/40 text-amber-300 font-bold px-3 py-1 rounded-full text-xs">
+              U-17 Squad
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center font-heading">
+              #10
+            </div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Attacking Midfielder</span>
+              <h3 class="text-lg font-black text-white font-heading">Emmanuel Chidiebere</h3>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-slate-300 line-clamp-2 mb-4">
+              Visionary left-footed playmaker with pinpoint through balls and dangerous dead-ball deliveries.
+            </p>
+            <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-3">
+              <span class="text-slate-400">Preferred Foot: <strong class="text-white">Left</strong></span>
+              <a href="players.html" class="text-amber-400 hover:text-amber-300 font-bold">Profile Details &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player 3 -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 group shadow-xl">
+          <div class="relative h-60 bg-slate-950">
+            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=600&q=80" alt="Abubakar Sadiq" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/30"></div>
+            <div class="absolute top-3 left-3 bg-blue-950 border border-amber-400/40 text-amber-300 font-bold px-3 py-1 rounded-full text-xs">
+              U-17 Squad
+            </div>
+            <div class="absolute top-3 right-3 w-9 h-9 rounded-full bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center font-heading">
+              #1
+            </div>
+            <div class="absolute bottom-3 left-3 right-3">
+              <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Goalkeeper</span>
+              <h3 class="text-lg font-black text-white font-heading">Abubakar 'Wall' Sadiq</h3>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-slate-300 line-clamp-2 mb-4">
+              184cm towering shot-stopper with high penalty save percentage and commanding 1v1 positioning.
+            </p>
+            <div class="flex justify-between items-center text-xs border-t border-slate-800 pt-3">
+              <span class="text-slate-400">Height: <strong class="text-white">184 cm</strong></span>
+              <a href="players.html" class="text-amber-400 hover:text-amber-300 font-bold">Profile Details &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Community & Articles Showcase -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+          News & Football Development
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-white mt-3">
+          Latest From Megarise Blog
+        </h2>
+        <p class="text-slate-400 text-sm mt-1">
+          Insights on grassroots football, character building, community unity, and youth athletic performance.
+        </p>
+      </div>
+
+      <a href="blog.html" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider py-3 px-5 rounded-xl transition-all flex items-center gap-2">
+        <span>Explore All Articles</span>
+        <i class="fa-solid fa-newspaper text-amber-400"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Article 1 -->
+      <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-lg">
+        <div>
+          <div class="relative h-48 overflow-hidden bg-slate-950">
+            <img src="assets/images/hero_football_training.jpg" alt="Grassroots Football in Kaduna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute top-3 left-3 bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+              Talent Development
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+              <span>Kaduna Football Series</span> • <span>5 min read</span>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading leading-snug group-hover:text-amber-400 transition-colors mb-3">
+              Grassroots Football in Kaduna: Unlocking the Untapped Potential of Northern Nigeria's Young Talents
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+              Kaduna has historically gifted Nigeria iconic football legends like Rashidi Yekini and Celestine Babayaro. Today, Megarise Football Academy is reviving this golden legacy with modern sports science and tactical frameworks.
+            </p>
+          </div>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="blog.html#article-1" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1.5">
+            <span>Read Full Story</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-lg">
+        <div>
+          <div class="relative h-48 overflow-hidden bg-slate-950">
+            <img src="assets/images/team_celebration.jpg" alt="Sports Bringing People Together" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute top-3 left-3 bg-emerald-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+              Community & Unity
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+              <span>Community Impact</span> • <span>4 min read</span>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading leading-snug group-hover:text-amber-400 transition-colors mb-3">
+              More Than a Game: How Youth Football Unites Communities and Builds Character in Kaduna
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+              On the pitch at The Command Police Barracks along Constitution Road, ethnic and socioeconomic differences dissolve into a shared brotherhood, instilling discipline, empathy, and integrity in every pass.
+            </p>
+          </div>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="blog.html#article-2" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1.5">
+            <span>Read Full Story</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-400/40 transition-all flex flex-col justify-between group shadow-lg">
+        <div>
+          <div class="relative h-48 overflow-hidden bg-slate-950">
+            <img src="assets/images/coach_drills.jpg" alt="Nutrition and Discipline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute top-3 left-3 bg-blue-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+              Player Performance
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs text-slate-400 mb-2 flex items-center gap-2">
+              <span>Fitness & Nutrition</span> • <span>6 min read</span>
+            </div>
+            <h3 class="text-lg font-bold text-white font-heading leading-snug group-hover:text-amber-400 transition-colors mb-3">
+              The Young Athlete's Blueprint: Nutrition, Discipline, and Mental Toughness for Academy Players
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+              Talent alone will not carry a player into professional ranks. Here is practical, science-backed guidance on local Nigerian nutrition, pre-match hydration, sleep hygiene, and coachability.
+            </p>
+          </div>
+        </div>
+        <div class="p-6 pt-0">
+          <a href="blog.html#article-3" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1.5">
+            <span>Read Full Story</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Leadership & Coaching Staff Preview -->
+  <section class="py-20 bg-megarise-navy border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+            Management & Coaches
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black font-heading text-white mt-3">
+            Meet Our Leadership Team
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">
+            Experienced administrators and dedicated coaches leading Megarise Football Academy in Kaduna.
+          </p>
+        </div>
+
+        <a href="about.html#leadership" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider py-3 px-5 rounded-xl transition-all flex items-center gap-2">
+          <span>View Full Management & Coaches</span>
+          <i class="fa-solid fa-arrow-right text-[11px] text-amber-400"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- CEO -->
+        <div class="bg-megarise-dark border border-amber-400/40 hover:border-amber-400 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xl group">
+          <div class="aspect-square bg-slate-100 overflow-hidden relative border-b-4 border-amber-400">
+            <img src="assets/images/Megarise Team/Abdulsalam Ibrahim -- CEO.jpg" alt="Abdulsalam Ibrahim - CEO" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-4 text-center space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest text-slate-950 bg-amber-400 px-2.5 py-0.5 rounded-full">CEO</span>
+            <h3 class="text-base font-black text-white font-heading">Abdulsalam Ibrahim</h3>
+          </div>
+        </div>
+
+        <!-- Team Manager -->
+        <div class="bg-megarise-dark border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xl group">
+          <div class="aspect-square bg-white overflow-hidden relative border-b-4 border-emerald-400">
+            <img src="assets/images/Megarise Team/Abubakar Sadiq Umar -- Team Manager.jpg" alt="Abubakar Sadiq Umar - Team Manager" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-4 text-center space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Team Manager</span>
+            <h3 class="text-base font-black text-white font-heading">Abubakar Sadiq Umar</h3>
+          </div>
+        </div>
+
+        <!-- Chief Coach -->
+        <div class="bg-megarise-dark border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xl group">
+          <div class="aspect-square bg-white overflow-hidden relative border-b-4 border-amber-400">
+            <img src="assets/images/Megarise Team/Surajo Aliyu  -  Chief Coach.jpg" alt="Surajo Aliyu - Chief Coach" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-4 text-center space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest text-slate-950 bg-amber-400 px-2.5 py-0.5 rounded-full">Chief Coach</span>
+            <h3 class="text-base font-black text-white font-heading">Surajo Aliyu</h3>
+          </div>
+        </div>
+
+        <!-- IT Director -->
+        <div class="bg-megarise-dark border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xl group">
+          <div class="aspect-square bg-slate-100 overflow-hidden relative border-b-4 border-blue-400">
+            <img src="assets/images/Megarise Team/Love Joshua - IT Director.jpg" alt="Love Joshua - IT Director" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-4 text-center space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5 rounded-full">IT Director</span>
+            <h3 class="text-base font-black text-white font-heading">Love Joshua</h3>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Big Call To Action Section -->
+  <section class="py-16 bg-gradient-to-r from-blue-950 via-megarise-navy to-slate-950 border-t border-slate-800 relative">
+    <div class="max-w-5xl mx-auto px-4 text-center space-y-6">
+      <img src="assets/images/logo.png" alt="Megarise" class="w-20 h-20 mx-auto object-contain drop-shadow-2xl animate-float">
+      <h2 class="text-3xl sm:text-4xl font-black font-heading text-white">
+        Ready to Begin Your Football Journey with Megarise?
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Admissions and open trials are currently ongoing for our <strong>U-13, U-15, and U-17</strong> squads at The Command Police Barracks along Constitution Road, Kaduna. Complete our official registration form online today.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <a href="register.html" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider py-4 px-8 rounded-xl shadow-xl transition-all">
+          <i class="fa-solid fa-file-signature mr-2"></i> Fill Player Registration Form
+        </a>
+        <button onclick="openWhatsAppInquiry()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider py-4 px-8 rounded-xl transition-all flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span>Chat with Academy Director</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-megarise-dark border-t border-slate-800 text-slate-400 text-xs py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      
+      <!-- Brand & Mission Column -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <img src="assets/images/logo.png" alt="Megarise Crest" class="w-12 h-12 object-contain">
+          <div>
+            <span class="font-heading font-black text-lg text-white block leading-tight">MEGARISE</span>
+            <span class="block text-[10px] text-amber-400 uppercase tracking-widest font-extrabold mt-0.5">FOOTBALL ACADEMY</span>
+          </div>
+        </div>
+        <p class="text-slate-400 leading-relaxed text-xs">
+          Established in 2026. Empowering Kaduna's grassroots football talents through technical discipline, academic balance, and professional pathways.
+        </p>
+        <div class="pt-1">
+          <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-md border border-amber-400/20">
+            <i class="fa-solid fa-certificate text-amber-400"></i> Affiliated with Kaduna FA
+          </span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="index.html" class="hover:text-amber-400 transition-colors">Home Page</a></li>
+          <li><a href="about.html" class="hover:text-amber-400 transition-colors">About Us & Mission</a></li>
+          <li><a href="programs.html" class="hover:text-amber-400 transition-colors">Squads (U-13, U-15, U-17)</a></li>
+          <li><a href="players.html" class="hover:text-amber-400 transition-colors">Player Profiles & Roster</a></li>
+          <li><a href="register.html" class="hover:text-amber-400 transition-colors">Player Registration Form</a></li>
+          <li><a href="blog.html" class="hover:text-amber-400 transition-colors">Blog & News Articles</a></li>
+          <li><a href="contact.html" class="hover:text-amber-400 transition-colors">Contact & Ground Map</a></li>
+        </ul>
+      </div>
+
+      <!-- Training Grounds & Time -->
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Training Pitch</h4>
+        <p class="text-slate-300 font-semibold leading-relaxed">
+          Inside The Command Police Barracks,<br>
+          Along Constitution Road,<br>
+          Kaduna, Kaduna State, Nigeria.
+        </p>
+        <div class="pt-2">
+          <span class="text-amber-400 font-bold block">Training Sessions:</span>
+          <span>Saturdays & Sundays</span><br>
+          <span class="text-white font-bold">2:30 PM – 6:00 PM</span>
+        </div>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="space-y-3">
+        <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Direct Contacts</h4>
+        <div class="space-y-2">
+          <a href="tel:+2348036184788" class="flex items-center gap-2 hover:text-amber-400 transition-colors">
+            <i class="fa-solid fa-phone text-amber-400"></i>
+            <span class="font-bold text-white">+234 803 618 4788</span>
+          </a>
+          <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" class="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>WhatsApp Direct Line</span>
+          </a>
+          <div class="flex items-center gap-2 text-slate-400 pt-1">
+            <i class="fa-solid fa-globe text-amber-400"></i>
+            <span>www.MegariseFootballAcademy.com</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500 text-[11px]">
+      <div>
+        &copy; <span class="current-year">2026</span> <strong>Megarise Football Academy</strong>. All Rights Reserved. Kaduna, Nigeria.
+      </div>
+      <div class="flex gap-4">
+        <span>Registered with Kaduna FA</span>
+        <span>•</span>
+        <a href="register.html" class="hover:text-amber-400">Official Player Form</a>
+        <span>•</span>
+        <a href="contact.html" class="hover:text-amber-400">Constitution Road Ground</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Direct WhatsApp Button -->
+  <a href="javascript:void(0)" onclick="openWhatsAppInquiry()" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110 border-2 border-white/20 gold-glow">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+    <span class="absolute -top-1 -right-1 w-4 h-4 bg-amber-400 rounded-full animate-ping"></span>
+    <span class="absolute -top-1 -right-1 w-4 h-4 bg-amber-400 rounded-full"></span>
+  </a>
+
+  <!-- Main JavaScript File -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
