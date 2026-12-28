@@ -48,12 +48,93 @@ function initMobileMenu() {
   }
 }
 
+// Google Sheets + Auto Email Web App endpoint (see GOOGLE_SHEETS_SETUP.md)
+// Paste your deployed Google Apps Script Web App URL (ends in /exec) below:
+const REGISTRATION_SCRIPT_URL = '';
+
 // Global WhatsApp Direct Chat Helper
 function openWhatsAppInquiry(message = '') {
   const phone = '2348036184788';
   const defaultText = "Hello Megarise Football Academy, I am inquiring about player trials and admissions at The Command Police Barracks, Kaduna.";
   const encoded = encodeURIComponent(message || defaultText);
   window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+}
+
+// Compress uploaded passport image on-device for fast mobile uploads
+function compressPassportImage(file, maxSize = 600, quality = 0.82) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width >= height) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => resolve(evt.target.result);
+      img.src = evt.target.result;
+    };
+    reader.onerror = () => resolve('');
+    reader.readAsDataURL(file);
+  });
+}
+
+// Compute player age and recommended academy squad from DOB
+function getSquadFromDob(dobValue) {
+  if (!dobValue) return { age: null, squad: 'Open / Special Assessment' };
+  const dob = new Date(dobValue);
+  if (isNaN(dob.getTime())) return { age: null, squad: 'Open / Special Assessment' };
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+    age--;
+  }
+  let squad = 'Open / Special Assessment';
+  if (age <= 13) squad = 'U-13 Juniors Squad';
+  else if (age <= 15) squad = 'U-15 Cadets Squad';
+  else if (age <= 17) squad = 'U-17 Elite Squad';
+  return { age, squad };
+}
+
+// Send registration data to Google Sheets + Admin Email via Google Apps Script
+async function submitRegistrationToGoogleSheet(payload) {
+  if (!REGISTRATION_SCRIPT_URL || !REGISTRATION_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    return { status: 'not_configured' };
+  }
+  try {
+    // Using text/plain avoids a CORS preflight OPTIONS request with Apps Script
+    const response = await fetch(REGISTRATION_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const text = await response.text();
+    try {
+      const json = JSON.parse(text);
+      return json.status === 'success'
+        ? { status: 'synced', photoUrl: json.photoUrl || '' }
+        : { status: 'error', message: json.message || 'Server error' };
+    } catch {
+      return response.ok ? { status: 'synced' } : { status: 'error', message: 'Unexpected response' };
+    }
+  } catch (err) {
+    console.warn('Online registration sync failed:', err);
+    return { status: 'error', message: err.message || 'Network error' };
+  }
 }
 
 // Player Registration System (Online & Official Paper Slip Generator)
@@ -64,56 +145,52 @@ function initRegistrationForm() {
   const previewPlaceholder = document.getElementById('previewPlaceholder');
   const dobInput = document.getElementById('dob');
   const squadNotice = document.getElementById('squadRecommendationNotice');
+  const submitBtn = document.getElementById('regSubmitBtn');
 
   if (!form) return;
 
-  // Handle Photo Preview
+  // Handle Photo Preview (with automatic mobile-friendly compression)
   let currentPhotoDataUrl = '';
   if (photoInput) {
-    photoInput.addEventListener('change', (e) => {
+    photoInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          currentPhotoDataUrl = evt.target.result;
-          if (photoPreview) {
-            photoPreview.src = currentPhotoDataUrl;
-            photoPreview.classList.remove('hidden');
-          }
-          if (previewPlaceholder) {
-            previewPlaceholder.classList.add('hidden');
-          }
-        };
-        reader.readAsDataURL(file);
+      if (!file) return;
+      currentPhotoDataUrl = await compressPassportImage(file);
+      if (currentPhotoDataUrl) {
+        if (photoPreview) {
+          photoPreview.src = currentPhotoDataUrl;
+          photoPreview.classList.remove('hidden');
+        }
+        if (previewPlaceholder) {
+          previewPlaceholder.classList.add('hidden');
+        }
       }
     });
   }
 
+  // Clear preview & squad badge on form reset
+  form.addEventListener('reset', () => {
+    currentPhotoDataUrl = '';
+    if (photoPreview) {
+      photoPreview.src = '#';
+      photoPreview.classList.add('hidden');
+    }
+    if (previewPlaceholder) previewPlaceholder.classList.remove('hidden');
+    if (squadNotice) squadNotice.classList.add('hidden');
+  });
+
   // Calculate age & recommend squad
   if (dobInput && squadNotice) {
     dobInput.addEventListener('change', () => {
-      const dob = new Date(dobInput.value);
-      if (isNaN(dob.getTime())) return;
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
-        age--;
-      }
-
-      let squad = 'Open Category';
-      if (age <= 13) squad = 'U-13 Juniors Squad';
-      else if (age <= 15) squad = 'U-15 Cadets Squad';
-      else if (age <= 17) squad = 'U-17 Elite Squad';
-      else squad = 'Open / Special Assessment';
-
+      const { age, squad } = getSquadFromDob(dobInput.value);
+      if (age === null) return;
       squadNotice.innerHTML = `<span class="font-bold text-amber-400">Player Age: ${age} years</span> • Recommended: <span class="font-bold text-white bg-blue-900 px-2 py-0.5 rounded border border-amber-400/40">${squad}</span>`;
       squadNotice.classList.remove('hidden');
     });
   }
 
   // Handle Form Submission
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Check declaration checkbox
@@ -123,14 +200,24 @@ function initRegistrationForm() {
       return;
     }
 
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Submitting Registration...</span>';
+    }
+
     const regId = 'MFA-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+    const dobValue = document.getElementById('dob').value;
+    const { squad: recommendedSquad } = getSquadFromDob(dobValue);
+
     const formData = {
       regId,
       fullName: document.getElementById('fullName').value.trim(),
-      dob: document.getElementById('dob').value,
+      dob: dobValue,
       sex: document.getElementById('sex').value,
       nationality: document.getElementById('nationality').value.trim() || 'Nigerian',
       height: document.getElementById('height').value.trim(),
+      recommendedSquad,
       playingPosition: document.getElementById('playingPosition').value,
       specialFeatures: document.getElementById('specialFeatures').value.trim(),
       homeAddress: document.getElementById('homeAddress').value.trim(),
@@ -138,23 +225,33 @@ function initRegistrationForm() {
       motherName: document.getElementById('motherName').value.trim(),
       guardianPhone: document.getElementById('guardianPhone') ? document.getElementById('guardianPhone').value.trim() : '',
       photoUrl: currentPhotoDataUrl || 'assets/images/logo.png',
+      photoBase64: currentPhotoDataUrl || '',
       submittedAt: new Date().toLocaleDateString('en-GB')
     };
 
-    // Save to LocalStorage
+    // Save locally as backup
     try {
       const existing = JSON.parse(localStorage.getItem('megarise_registrations') || '[]');
-      existing.unshift(formData);
+      existing.unshift({ ...formData, photoBase64: undefined });
       localStorage.setItem('megarise_registrations', JSON.stringify(existing));
     } catch (err) {
       console.warn("Storage error:", err);
     }
 
+    // Send to Google Sheets + Admin Email (when REGISTRATION_SCRIPT_URL is configured)
+    const syncResult = await submitRegistrationToGoogleSheet(formData);
+
     // Populate Printable Slip
     populatePrintableSlip(formData);
 
-    // Show Success Modal
-    showRegistrationSuccessModal(formData);
+    // Restore submit button
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+    }
+
+    // Show Success Modal with live sync status
+    showRegistrationSuccessModal(formData, syncResult);
   });
 }
 
@@ -300,14 +397,29 @@ function populatePrintableSlip(data) {
 }
 
 // Show Registration Success Modal
-function showRegistrationSuccessModal(data) {
+function showRegistrationSuccessModal(data, syncResult = { status: 'not_configured' }) {
   const modal = document.getElementById('regSuccessModal');
   if (!modal) return;
 
   const refEl = document.getElementById('modalRegRef');
   const nameEl = document.getElementById('modalPlayerName');
+  const statusEl = document.getElementById('modalSyncStatus');
   if (refEl) refEl.textContent = data.regId;
   if (nameEl) nameEl.textContent = data.fullName;
+
+  if (statusEl) {
+    statusEl.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-300', 'border-emerald-500/40', 'bg-amber-500/10', 'text-amber-300', 'border-amber-500/40');
+    if (syncResult.status === 'synced') {
+      statusEl.classList.add('bg-emerald-500/10', 'text-emerald-300', 'border-emerald-500/40');
+      statusEl.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i>Saved to Megarise records &amp; admin notified by email.';
+    } else if (syncResult.status === 'error') {
+      statusEl.classList.add('bg-amber-500/10', 'text-amber-300', 'border-amber-500/40');
+      statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Online upload could not finish — please send your details via WhatsApp below or bring the printed slip.';
+    } else {
+      statusEl.classList.add('bg-amber-500/10', 'text-amber-300', 'border-amber-500/40');
+      statusEl.innerHTML = '<i class="fa-solid fa-circle-info mr-1.5"></i>Saved on this device. Please also tap WhatsApp below or print your slip to complete submission.';
+    }
+  }
 
   // WhatsApp quick button for registration
   const waBtn = document.getElementById('modalWhatsAppBtn');
@@ -317,6 +429,7 @@ function showRegistrationSuccessModal(data) {
 Reg ID: ${data.regId}
 Name: ${data.fullName}
 DOB: ${data.dob} (${data.sex})
+Squad: ${data.recommendedSquad || ''}
 Position: ${data.playingPosition}
 Special Features: ${data.specialFeatures || 'None'}
 Address: ${data.homeAddress}

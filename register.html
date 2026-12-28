@@ -327,7 +327,7 @@
 
           <!-- Submit Buttons -->
           <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
-            <button type="submit" class="w-full sm:flex-1 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider py-4 px-8 rounded-xl shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
+            <button type="submit" id="regSubmitBtn" class="w-full sm:flex-1 bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider py-4 px-8 rounded-xl shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait">
               <i class="fa-solid fa-check-circle text-base"></i>
               <span>Submit & Generate Official Slip</span>
             </button>
@@ -364,6 +364,7 @@
           <div class="my-3 py-2 px-4 bg-slate-950 border border-amber-400/40 rounded-xl inline-block">
             <span id="modalRegRef" class="text-lg font-black text-amber-400 font-heading tracking-wider">MFA-2026-0000</span>
           </div>
+          <div id="modalSyncStatus" class="hidden mt-3 px-3.5 py-2 rounded-xl text-[11px] font-semibold border"></div>
         </div>
 
         <p class="text-xs text-slate-400 leading-relaxed">
