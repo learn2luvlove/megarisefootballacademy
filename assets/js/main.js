@@ -1,6 +1,6 @@
 /**
  * Megarise Football Academy - Main Interactive Script
- * Constitution Road, Kaduna, Nigeria
+ * Independence Way, Kaduna, Nigeria
  * Phone: +2348036184788
  */
 
@@ -55,7 +55,7 @@ const REGISTRATION_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwV02X
 // Global WhatsApp Direct Chat Helper
 function openWhatsAppInquiry(message = '') {
   const phone = '2348036184788';
-  const defaultText = "Hello Megarise Football Academy, I am inquiring about player trials and admissions at The Command Police Barracks, Kaduna.";
+  const defaultText = "Hello Megarise Football Academy, I am inquiring about player trials and admissions at Police College by Independence Way, Kaduna.";
   const encoded = encodeURIComponent(message || defaultText);
   window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
 }
@@ -293,7 +293,7 @@ function populatePrintableSlip(data) {
           <img src="assets/images/logo.png" alt="Megarise Crest" style="width: 78px; height: 78px; object-fit: contain;">
           <div>
             <h1 style="font-size: 21px; font-weight: 800; color: #09172e; margin: 0; text-transform: uppercase; letter-spacing: 0.4px;">MEGARISE FOOTBALL ACADEMY</h1>
-            <p style="margin: 3px 0 0 0; font-size: 12px; color: #475569; font-weight: 600;">The Command Police Barracks, Along Constitution Road, Kaduna</p>
+            <p style="margin: 3px 0 0 0; font-size: 12px; color: #475569; font-weight: 600;">Police College by Independence Way, Kaduna</p>
             <p style="margin: 2px 0 0 0; font-size: 11px; color: #b45309; font-weight: 700;">Affiliated with Kaduna FA • Phone: +234 803 618 4788</p>
             <p style="margin: 2px 0 0 0; font-size: 11px; color: #2563eb;">www.MegariseFootballAcademy.com</p>
           </div>
@@ -436,7 +436,7 @@ Address: ${data.homeAddress}
 Father: ${data.fatherName}
 Mother: ${data.motherName}
 Phone: ${data.guardianPhone || '+234...'}
-Location: The Command Police Barracks, Kaduna`;
+Location: Police College by Independence Way, Kaduna`;
       openWhatsAppInquiry(msg);
     };
   }
@@ -565,7 +565,7 @@ const dummyPlayers = [
     height: "156 cm",
     foot: "Right",
     dob: "15 Mar 2013",
-    place: "Constitution Road, Kaduna",
+    place: "Independence Way, Kaduna",
     stats: { pace: 84, shooting: 62, dribbling: 76, passing: 78, physical: 72 },
     bio: "Energetic young wingback who covers the entire right corridor. Delivers accurate crosses while showing impressive recovery pace and work rate.",
     specialFeatures: "Speed endurance, crisp crossing, recovery tackling",

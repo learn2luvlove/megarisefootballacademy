@@ -1,5 +1,5 @@
 # Megarise Football Academy Website
-**Location:** The Command Police Barracks, Along Constitution Road, Kaduna, Kaduna State, Nigeria  
+**Location:** Police College by Independence Way, Kaduna, Kaduna State, Nigeria  
 **Established:** 2026  
 **Affiliation:** Registered with Kaduna FA (Kaduna State Football Association)  
 **Phone / WhatsApp:** +234 803 618 4788  
@@ -17,7 +17,7 @@ This website provides a modern, mobile-first, and high-performance digital prese
    - Core Mission & Vision highlights.
    - Overview of active squads (U-13, U-15, U-17).
    - Leadership & coaching staff preview.
-   - Training venue spotlight at The Command Police Barracks with timings (Sat & Sun 2:30pm - 6:00pm).
+   - Training venue spotlight at Police College by Independence Way with timings (Fri, Sat & Sun 2:30pm - 6:00pm).
    - Featured player profiles and latest blog insights.
    - Persistent WhatsApp floating contact button.
 
@@ -25,12 +25,12 @@ This website provides a modern, mobile-first, and high-performance digital prese
    - Founding story (2026 in Kaduna).
    - Official Mission Statement and Vision.
    - The 5 Pillars of Excellence (Technicality, Discipline, Academics, Welfare, Professional Pathways).
-   - Security and safety standards inside The Command Police Barracks.
+   - Security and safety standards inside Police College by Independence Way.
    - Management & Coaching Staff profiles (including CEO, Team Manager, IT Director, Legal Adviser, Chief Coach, and Assistant Coaches).
 
 3. **`programs.html` (Squads & Training Timetable):**
    - Detailed curriculum for **U-13 Juniors**, **U-15 Cadets**, and **U-17 Elite**.
-   - Hour-by-hour Saturday and Sunday session schedules (2:30 PM - 6:00 PM).
+   - Hour-by-hour Friday, Saturday, and Sunday session schedules (2:30 PM - 6:00 PM).
    - Required training kit and boots guidelines.
 
 4. **`players.html` (Player Profiles & Scouting Roster):**
@@ -54,7 +54,7 @@ This website provides a modern, mobile-first, and high-performance digital prese
 
 7. **`contact.html` (Contact & Ground Directions):**
    - Direct call and WhatsApp buttons to `+2348036184788`.
-   - Step-by-step visitor arrival guide for entering The Command Police Barracks along Constitution Road.
+   - Step-by-step visitor arrival guide for entering Police College by Independence Way.
    - Interactive contact inquiry form.
    - Map directions guide.
 
