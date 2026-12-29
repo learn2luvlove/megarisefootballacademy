@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.megarisefootballacademy.com/sitemap.xml
+Sitemap: https://megarisefootballacademy.com/sitemap.xml
